@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>ARIYAI Polynésie</title>
   <meta name="description"
-    content="Sample marketplace for French Polynesia: Indian sellers, XPF storefront in French and English, seller portal and admin back office.">
+    content="Sample marketplace for French Polynesia: Indian suppliers, XPF storefront in French and English, supplier portal and admin back office.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
@@ -6139,7 +6139,7 @@
 
     /* ---------- redesign: "doorway" skin (overrides everything above) ----------
      Brand palette from the colour kit: indigo field, magenta mark, cyan links/focus, wisteria selection.
-     Signature shape: the arch (a doorway) used on the logo, hero, category tiles, banners and seller avatars. */
+     Signature shape: the arch (a doorway) used on the logo, hero, category tiles, banners and supplier avatars. */
     :root {
       --mark: #E4288C;
       --cyan: #0C5A6E;
@@ -6669,7 +6669,7 @@
       border-radius: 28px
     }
 
-    /* sellers: arch avatars, bigger cards */
+    /* suppliers: arch avatars, bigger cards */
     .sellers {
       gap: 18px
     }
@@ -7021,7 +7021,7 @@
   .banner small,.banner span{color:var(--ink-2)}
   .cbanner{border-radius:0;background:var(--tile)!important;color:var(--ink)}
 
-  /* sellers: hairline cards with a ringed monogram */
+  /* suppliers: hairline cards with a ringed monogram */
   .sellers{gap:0;border:1px solid var(--line)}
   .scard{background:none;border:0;border-radius:0;min-height:200px;padding:28px;box-shadow:none;color:var(--ink)}
   .scard+.scard{border-left:1px solid var(--line)}
@@ -7221,6 +7221,33 @@
 .chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;margin-right:12px}
 .seg-row{width:100%;cursor:pointer;background:var(--bg);color:var(--ink)}
 .panel.mine{background:var(--tile,transparent)}
+    /* ---------- supplier onboarding ---------- */
+    .onb-flow { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px }
+    .onb-flow li { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; line-height: 1.3 }
+    .onb-flow b { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--bg, #fff); font-size: 12px }
+    .onb-bar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; width: 110px; margin-bottom: 4px }
+    .onb-bar.lg { width: 100%; margin-bottom: 12px }
+    .onb-bar i { display: block; height: 100%; background: #1f9d55; border-radius: inherit }
+    .onb-docs, .onb-checks, .onb-log { list-style: none; margin: 0; padding: 0 }
+    .onb-docs li { padding: 12px 0; border-top: 1px solid var(--line); display: grid; gap: 8px }
+    .onb-docs li:first-child { border-top: 0 }
+    .onb-doc { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start }
+    .onb-doc > div { display: grid; gap: 2px; min-width: 0 }
+    .onb-doc small, .onb-checks small { color: var(--muted); font-size: 12px }
+    .onb-doc .pill { flex: none }
+    .onb-note { color: #b42318 !important }
+    .onb-checks li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0 }
+    .onb-checks li > div { display: grid; gap: 2px }
+    .onb-ic { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; color: #fff }
+    .onb-ic.ok { background: #1f9d55 } .onb-ic.bad { background: #d92d20 } .onb-ic.warn { background: #dc8a00 }
+    .onb-log li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px }
+    .onb-log li:first-child { border-top: 0 }
+    .onb-log p { margin: 2px 0 0 }
+    .onb-hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0 }
+    .onb-preview { display: grid; justify-items: center; gap: 6px; padding: 24px; border: 1px dashed var(--line); border-radius: 10px; margin-bottom: 12px; text-align: center }
+    .onb-preview .i { width: 36px; height: 36px }
+    .onb-sup { text-align: left; display: grid; gap: 10px; margin: 8px 0 16px; width: 100% }
+    @media (max-width: 900px) { .onb-flow { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
   </style>
 <div class="pbar" role="toolbar" aria-label="Prototype controls">
     <div class="brand"><i></i><b>ARIYAI</b><span>· sample site</span></div>
@@ -7266,7 +7293,7 @@
       and /admin. Stripe, Claude, AfterShip, Brevo and Meilisearch are simulated;
       every call they would make is written to the Events log in the demo panel.
       ========================================================================= */
-    const KEY = 'ariyai-pf-v3';
+    const KEY = 'ariyai-pf-v4';
     let S;
 
     /* ---------- utils ---------- */
@@ -7352,11 +7379,11 @@
     /* ---------- shared: fulfilment profiles (config, not code) ---------- */
     const MODES = {
       DIRECT: {
-        name: 'Direct from supplier', blurb: 'Each seller ships its own parcel to the customer, so an order with two sellers arrives as two parcels.', handler: 'supplier', cons: 0, customs: 2, split: true,
+        name: 'Direct from supplier', blurb: 'Each supplier ships its own parcel to the customer, so an order with two suppliers arrives as two parcels.', handler: 'supplier', cons: 0, customs: 2, split: true,
         lanes: { std: { carrier: 'DHL eCommerce + OPT Poste', min: 10, max: 16, price: 99000, free: 1200000 }, exp: { carrier: 'DHL Express', min: 4, max: 6, price: 350000 } }
       },
       INDIA_HUB: {
-        name: 'India hub (Chennai)', blurb: 'Sellers send goods to a hub in Chennai, which packs each order into one export parcel to Papeete.', handler: 'hub', cons: 2, customs: 2, split: false,
+        name: 'India hub (Chennai)', blurb: 'Suppliers send goods to a hub in Chennai, which packs each order into one export parcel to Papeete.', handler: 'hub', cons: 2, customs: 2, split: false,
         lanes: { std: { carrier: 'Aramex Economy + OPT Poste', min: 9, max: 14, price: 79000, free: 1200000 }, exp: { carrier: 'FedEx International Priority', min: 4, max: 6, price: 320000 } }
       },
       EU_WAREHOUSE: {
@@ -7585,7 +7612,7 @@
 
     const mixHex = (hex, w) => { const n = parseInt(hex.slice(1), 16), m = c => Math.round(c + (255 - c) * w); return `rgb(${m(n >> 16 & 255)} ${m(n >> 8 & 255)} ${m(n & 255)})`; };
     let artSeq = 0;
-    /* Product imagery stand-in: an emoji on a tinted tile. The real shop serves seller photos from the CDN. */
+    /* Product imagery stand-in: an emoji on a tinted tile. The real shop serves supplier photos from the CDN. */
     function tint(h) { const n = parseInt(h.slice(1), 16), m = (v, t) => Math.round(v * .09 + t * .91); return '#' + [m(n >> 16 & 255, 243), m(n >> 8 & 255, 239), m(n & 255, 232)].map(x => x.toString(16).padStart(2, '0')).join(''); }
     function art(p, colorKey = p.colors[0], { detail = false } = {}) {
       if (p.photos && p.photos.length) return `<img src="${p.photos[0]}" alt="${esc(pt(p).title)}" style="width:100%;height:100%;object-fit:cover;display:block">`;
@@ -7748,14 +7775,15 @@
         { t: 'Customer manages addresses and payments', d: 'Sign in with the demo button (Moana Tehei). Add an address on another island, then add a card and a bank account (Socredo, Banque de Tahiti, Banque de Polynésie) under Payments.', go: 'shop/account/addresses', done: (acc?.addresses.length || 0) > 2 && (acc?.payments?.length || 0) > 2 },
         { t: 'Customer checks out to an island', d: 'Add items to the cart, pick the Moorea address or add a Tuamotu one. The delivery fee and estimate follow the island; remote islands ask for delivery confirmation. Pay with a saved card or bank account.', go: 'shop/c/tech', done: !!demo },
         { t: 'Customer tracks the order', d: 'Open the order and advance tracking from the order page. Each step updates the timeline and sends an email.', go: orderGo, done: sh.some(s => s.status === 'DELIVERED') },
-        { t: 'Seller proposes a category and lists a product with photos', d: 'Sign in to Seller Studio, open Products, then Add product. Propose a new category, upload photos (or use the DEMO photo button), set rate, stock and lead time, then submit for a quote.', go: 'supplier/new', done: S.products.some(p => /-N\d+$/.test(p.id)) },
-        { t: 'Admin reviews quotes and negotiates', d: 'Open Supplier quotes. See each seller rate, the landed cost, the category markup and the suggested price in XPF. Approve one, send a counter-offer on another.', go: 'admin/quotes', done: S.quotes.some(q => q.status === 'approved') },
-        { t: 'Seller replies to a counter-offer', d: 'In Seller Studio open Quotes (Jaipur HomeCraft has a counter-offer waiting). Accept it, or counter with a new rate.', go: 'supplier/quotes', done: S.quotes.find(q => q.pid === 'JH-TRY-810')?.status !== 'countered' },
+        { t: 'Admin onboards a new supplier', d: 'Open Supplier onboarding. Mysore Silk & Sandal House has three documents left to check: view each one, verify it, then approve. You can also apply as a new supplier from the shop (Become a supplier) and review your own application here.', go: 'admin/onboarding', done: S.suppliers.some(s => s.id === 'mys' && s.status === 'active') },
+        { t: 'Supplier proposes a category and lists a product with photos', d: 'Sign in to Supplier Studio, open Products, then Add product. Propose a new category, upload photos (or use the DEMO photo button), set rate, stock and lead time, then submit for a quote.', go: 'supplier/new', done: S.products.some(p => /-N\d+$/.test(p.id)) },
+        { t: 'Admin reviews quotes and negotiates', d: 'Open Supplier quotes. See each supplier rate, the landed cost, the category markup and the suggested price in XPF. Approve one, send a counter-offer on another.', go: 'admin/quotes', done: S.quotes.some(q => q.status === 'approved') },
+        { t: 'Supplier replies to a counter-offer', d: 'In Supplier Studio open Quotes (Jaipur HomeCraft has a counter-offer waiting). Accept it, or counter with a new rate.', go: 'supplier/quotes', done: S.quotes.find(q => q.pid === 'JH-TRY-810')?.status !== 'countered' },
         { t: 'Admin maps a category proposal and sets markups', d: 'Under Markups and taxonomy, approve the proposed category or merge it into an existing one, and change the markup for a category.', go: 'admin/markups', done: S.catReq.every(r => r.status !== 'proposed') },
         { t: 'Admin schedules a festive sale', d: 'Under Promotions create a promotion between two dates for a category or SKUs, for Tahiti only or the other islands, and check the margin impact before scheduling.', go: 'admin/promos', done: S.promos.length > 5 },
-        { t: 'Admin watches inventory and sellers', d: 'Check low stock, request a restock, then open Supplier performance for on-time dispatch, handling time, rating and stock availability.', go: 'admin/inventory', done: (S.stockLog || []).length > 0 || !!S.ui.perfSeen },
-        { t: 'Admin reads customer sentiment', d: 'Open Review insights for sentiment by theme, seller, product and island, with suggested product and platform improvements.', go: 'admin/insights', done: !!S.ui.insSeen },
-        { t: 'Admin approves a seller price list', d: 'Open the VoltKart October sheet, check the INR to XPF calculation, then publish.', go: 'admin/sheet/HJ-2026-10', done: S.sheets.find(x => x.id === 'HJ-2026-10')?.status === 'published' },
+        { t: 'Admin watches inventory and suppliers', d: 'Check low stock, request a restock, then open Supplier performance for on-time dispatch, handling time, rating and stock availability.', go: 'admin/inventory', done: (S.stockLog || []).length > 0 || !!S.ui.perfSeen },
+        { t: 'Admin reads customer sentiment', d: 'Open Review insights for sentiment by theme, supplier, product and island, with suggested product and platform improvements.', go: 'admin/insights', done: !!S.ui.insSeen },
+        { t: 'Admin approves a supplier price list', d: 'Open the VoltKart October sheet, check the INR to XPF calculation, then publish.', go: 'admin/sheet/HJ-2026-10', done: S.sheets.find(x => x.id === 'HJ-2026-10')?.status === 'published' },
         { t: 'Change the fulfilment model', d: 'Switch between direct, the India hub or a Papeete warehouse in Settings. Delivery dates and parcels change across the storefront.', go: 'admin/settings', done: S.ui.modeChanged },
       ];
     }
@@ -7787,7 +7815,7 @@
 
     /* ---------- seed data ---------- */
     const PRODUCT_DEFS = [
-      // sku, seller, category, motif, HS code, grams, cost (paise), options, colours, % off, made-to-order days, state, FR status, EN, FR
+      // sku, supplier, category, motif, HS code, grams, cost (paise), options, colours, % off, made-to-order days, state, FR status, EN, FR
       ["BW-SAR-702","urb","sarees","saree","5007.20",650,549900,["OS"],["bleu","emeraude","rouge","moutarde"],20,0,"live","reviewed",{"title":"Banarasi silk saree with zari border","desc":"A handloom Banarasi saree woven in Varanasi, with a woven zari border and pallu and an unstitched blouse piece.","bullets":["Handloom silk, zari weave","6.3 m with blouse piece","Dry clean only"],"mat":"Silk, zari"},{"title":"Sari Banarasi en soie à bordure zari","desc":"Un sari Banarasi tissé à la main à Varanasi, avec bordure et pallu en zari et pièce de corsage non cousue.","bullets":["Soie tissée main, zari","6,3 m avec pièce de corsage","Nettoyage à sec uniquement"],"mat":"Soie, zari"}],
       ["BW-SAR-720","urb","sarees","saree","5007.20",700,899900,["OS"],["ivoire","marine","moutarde"],10,0,"live","machine",{"title":"Kanjivaram-style silk saree with temple border","desc":"A rich silk saree in the Kanjivaram tradition with a contrast temple border, a heavy pallu and a matching blouse piece.","bullets":["Contrast temple border","Heavy woven pallu","Blouse piece included"],"mat":"Silk blend, zari"},{"title":"Sari en soie style Kanjivaram, bordure temple","desc":"Un riche sari de soie dans la tradition de Kanjivaram, avec bordure de temple contrastée, pallu lourd et pièce de corsage assortie.","bullets":["Bordure de temple contrastée","Pallu tissé épais","Pièce de corsage incluse"],"mat":"Soie mélangée, zari"}],
       ["BW-SAR-722","urb","sarees","saree","5007.20",680,749900,["OS"],["safran","ivoire"],0,0,"live","machine",{"title":"Kanchipuram checked silk saree","desc":"A festive silk saree in a bold check weave with a wide zari border, for weddings and temple visits.","bullets":["Check weave with zari border","Rich, drapable silk","Blouse piece included"],"mat":"Pure silk, zari"},{"title":"Sari Kanchipuram en soie à carreaux","desc":"Un sari de soie festif à carreaux marqués avec large bordure zari, pour les mariages et les visites au temple.","bullets":["Tissage à carreaux, bordure zari","Soie riche et fluide","Pièce de corsage incluse"],"mat":"Soie pure, zari"}],
@@ -7914,7 +7942,7 @@
         makePV(p, defCost(p.id), 'Sophie Laurent', { fx: fxAt(at), at });
       }
 
-      // one published price list per seller, plus a pending October list from VoltKart
+      // one published price list per supplier, plus a pending October list from VoltKart
       const PRE = { vol: 'HJ', urb: 'BW', jai: 'JH', wel: 'KS' };
       for (const s of S.suppliers) {
         const own = S.products.filter(p => p.sup === s.id && p.status === 'live' && !FRESH.includes(p.id));
@@ -7983,7 +8011,8 @@
       S.audit.push({ at: T - 30 * DAY, who: 'Sophie Laurent', what: `Published four price lists · 17 price versions · FX locked at ${fxAt(T - 30 * DAY)}` },
         { at: T - 8 * DAY, who: 'Sophie Laurent', what: 'Published HJ-SLV-404, BW-KRT-701, KS-TEA-904 · new products' });
       pfSeed(T, rand);
-      log('api', 'Demo data loaded: 4 sellers, 21 live products, 40 orders, 29 reviews, 4 supplier quotes, 5 promotions');
+      onbSeed(T);
+      log('api', 'Demo data loaded: 4 suppliers, 21 live products, 40 orders, 29 reviews, 4 supplier quotes, 5 promotions');
       return S;
     }
 
@@ -8044,8 +8073,8 @@
         seenT: 'Recently viewed', fActive: 'Active filters', fRemove: x => `Remove filter ${x}`, fRating4: '4★ and up',
         searchPh: 'Headphones, sneakers, kettle…', searchL: 'Search', account: 'Account', hi: 'Hi', signin: 'Sign in', cart: 'Bag', fav: 'Wishlist', home: 'Home', cats: 'Categories',
         strip1: 'Prices include VAT and import duties', strip1eu: 'Prices include VAT, shipped from France', strip2: 'Parcel tracking to your door', strip3: '14-day returns',
-        hero: [['Back to tech', 'Up to 25% off audio and wearables', 'Headphones, watches, speakers: direct-from-seller prices, duties included.', 'Shop tech'], ['New season', 'Fashion and sneakers for less', 'Tees, hoodies, jeans and sneakers, with 14 days to change your mind.', 'Shop fashion'], ['Home & kitchen', 'A home that feels like yours', 'Kitchen, decor and bedding from our verified sellers.', 'Shop home']],
-        promo1: ['Free delivery', 'On standard delivery from €60'], promo2: ['Become a seller', 'Open your store for free'],
+        hero: [['Back to tech', 'Up to 25% off audio and wearables', 'Headphones, watches, speakers: direct-from-supplier prices, duties included.', 'Shop tech'], ['New season', 'Fashion and sneakers for less', 'Tees, hoodies, jeans and sneakers, with 14 days to change your mind.', 'Shop fashion'], ['Home & kitchen', 'A home that feels like yours', 'Kitchen, decor and bedding from our verified suppliers.', 'Shop home']],
+        promo1: ['Free delivery', 'On standard delivery from €60'], promo2: ['Become a supplier', 'Open your store for free'],
         newIn: 'New in', seeAll: 'See all', shopBy: 'Shop by category', nProducts: n => `${n} product${n > 1 ? 's' : ''}`,
         tr1: 'Secure payment', tr1s: 'CB, Visa, Mastercard, Apple Pay, Google Pay', tr2: 'Delivery date up front', tr2s: 'Shown before you pay, for each parcel', tr3: '14 days to change your mind', tr3s: 'Return to an address in France', tr4: 'All-in prices', tr4s: 'VAT and import duties included',
         pwaT: 'Install ARIYAI', pwaS: 'Open the shop from your home screen, even offline.', pwaB: 'Install', pwaDone: 'App added to the home screen (simulated)', later: 'Not now',
@@ -8055,9 +8084,9 @@
         noRes: 'No products match', noResS: 'Try another word or remove some filters.',
         new: 'New', ttc: 'incl. VAT', vatIncl: 'VAT 20% included', dutyIncl: 'import duties included', colorL: 'Colour', sizeL: 'Size', dimL: 'Option', sizeGuide: 'Size guide', add: 'Add to bag', added: 'Added to your bag', chooseSize: 'Choose a size.',
         edaL: 'Estimated delivery', std: 'Standard', exp: 'Express', freeFrom: x => `free over ${x}`, how: 'How is this date worked out?',
-        hHandling: 'Seller preparation', hCons: 'Consolidation in Chennai', hWh: 'Warehouse preparation', hTransit: 'Transport', hCustoms: 'Customs clearance', bd: n => `${n} business days`, bdr: (a, b) => `${a}–${b} business days`, hNote: 'Excludes weekends and public holidays in India and France.',
+        hHandling: 'Supplier preparation', hCons: 'Consolidation in Chennai', hWh: 'Warehouse preparation', hTransit: 'Transport', hCustoms: 'Customs clearance', bd: n => `${n} business days`, bdr: (a, b) => `${a}–${b} business days`, hNote: 'Excludes weekends and public holidays in India and France.',
         inStock: 'In stock', mto: n => `Made to order (+${n} days)`,
-        desc: 'Description', specs: 'Details', mat: 'Material / specs', origin: 'Origin', india: 'India', hs: 'Customs code (HS)', weight: 'Weight', ref: 'Reference', atelier: 'Seller',
+        desc: 'Description', specs: 'Details', mat: 'Material / specs', origin: 'Origin', india: 'India', hs: 'Customs code (HS)', weight: 'Weight', ref: 'Reference', atelier: 'Supplier',
         reviews: 'Customer reviews', nRev: n => `${n} review${n > 1 ? 's' : ''}`, write: 'Write a review', verified: 'Verified purchase', autoTr: l => `Automatically translated from ${l}`, seeOrig: 'Show original', seeTr: 'Show translation', onlyBuyers: 'Only customers who received this product can review it.', noRev: 'No reviews yet.', alreadyRev: 'Thanks, your review is saved.',
         cartT: 'Your bag', cartEmpty: 'Your bag is empty', cartEmptyS: 'Have a look at today’s deals.', keep: 'Continue shopping', parcel: (i, n) => `Parcel ${i} of ${n}`, remove: 'Remove',
         itemsHT: 'Items (excl. VAT)', shipHT: 'Shipping (excl. VAT)', vatL: 'VAT (20%)', free: 'Free', duties: 'Import duties', dutiesIncl: 'Included', dutiesNa: 'None', total: 'Total incl. VAT', checkout: 'Check out', freeLeft: x => `${x} more for free standard delivery`, freeOk: 'Free standard delivery', summary: 'Order summary', secureShort: 'Secure payment, 3-D Secure',
@@ -8067,13 +8096,13 @@
         mustTerms: 'Tick the box to accept the terms of sale.', mustVerify: 'Confirm your email address before paying: the link is in your inbox.', declined: 'Your card was declined. Try another card or payment method.', badCard: 'The card number is incomplete.', authFail: '3-D Secure authentication failed. You have not been charged.', processing: 'Processing payment…',
         iossNote: 'Import VAT is collected now through IOSS: nothing to pay on delivery.', iossOver: 'One parcel is over €150: it clears customs outside IOSS, but we still pay the duties and VAT.', euNote: 'Ships from France: no customs formalities.',
         thanks: n => `Thank you, ${n}!`, confirmed: id => `Your order ${id} is confirmed.`, mailSent: e => `We sent a confirmation email to ${e}.`,
-        orderT: id => `Order ${id}`, placed: d => `Placed on ${d}`, invoice: 'Invoice', returnReq: 'Request a return', carrier: 'Carrier', trackNo: 'Tracking no.', trackLink: 'Track with the carrier', deliveredOn: d => `Delivered on ${d}`, waiting: 'The seller is preparing your parcel.', paidWith: m => `Paid with ${m}`,
+        orderT: id => `Order ${id}`, placed: d => `Placed on ${d}`, invoice: 'Invoice', returnReq: 'Request a return', carrier: 'Carrier', trackNo: 'Tracking no.', trackLink: 'Track with the carrier', deliveredOn: d => `Delivered on ${d}`, waiting: 'The supplier is preparing your parcel.', paidWith: m => `Paid with ${m}`,
         myOrders: 'My orders', myAddr: 'My addresses', privacy: 'Personal data', logout: 'Sign out', noOrders: 'You have not placed an order yet.', hello: n => `Hello ${n}`, nItems: n => `${n} item${n > 1 ? 's' : ''}`,
         exportT: 'Download my data', exportS: 'A copy of your account, orders and reviews (GDPR article 20).', deleteT: 'Delete my account', deleteS: 'Your personal data is erased. Invoices are kept for 10 years in anonymised form, as the law requires.', deleteConfirm: 'Delete permanently', deleteAsk: 'This cannot be undone. Delete your account?', cancel: 'Cancel', deleted: 'Account deleted', news: 'Receive the newsletter (once a month)', cookiesManage: 'Manage cookies', copy: 'Copy', copied: 'Copied', download: 'Download', close: 'Close',
         loginT: 'Sign in', email: 'Email address', password: 'Password', forgot: 'Forgot your password?', noAccount: 'New here?', create: 'Create an account', withG: 'Continue with Google', withA: 'Continue with Apple', or: 'or', unknown: 'No account uses this address. Create one.', resetSent: 'We sent you a reset link.', demoLogin: 'Demo account: moana.tehei@example.pf, any password.',
         signOrCreate: 'Sign in or create account', emailOrMobile: 'Enter your email address', continue: 'Continue', byCont: 'By continuing, you agree to our', andL: 'and', change: 'Change', newHere: e => `No account uses ${e}. Let’s create one.`, badEmail: 'Enter a valid email address.',
-        sellH: 'Selling on ARIYAI?', sellS: 'Offer your products to customers in France.', sellCreate: 'Create a free seller account', sellSignin: 'Seller sign in', sellLink: 'Sell on ARIYAI',
-        delivTo: 'Delivering to France', allDepts: 'All categories', deals: 'This week’s picks', dealsS: 'The best discounts right now', dealsEnd: 'Ends tonight', best: 'Best sellers', bestTag: 'Best seller', topSellers: 'Our sellers', soldBy: 'Sold by', offPct: n => `-${n}%`, shopNow: 'Shop now', fromP: x => `From ${x}`, backTop: 'Back to top', footSell: 'Sell with us', related: 'You may also like', visitStore: 'Visit store', all: 'All', searchDemo: 'French index with accent folding, stop words and one typo per word. Try “casqe” or “baskts”.',
+        sellH: 'Selling on ARIYAI?', sellS: 'Offer your products to customers in France.', sellCreate: 'Create a free supplier account', sellSignin: 'Supplier sign in', sellLink: 'Sell on ARIYAI',
+        delivTo: 'Delivering to France', allDepts: 'All categories', deals: 'This week’s picks', dealsS: 'The best discounts right now', dealsEnd: 'Ends tonight', best: 'Best sellers', bestTag: 'Best seller', topSellers: 'Our suppliers', soldBy: 'Sold by', offPct: n => `-${n}%`, shopNow: 'Shop now', fromP: x => `From ${x}`, backTop: 'Back to top', footSell: 'Sell with us', related: 'You may also like', visitStore: 'Visit store', all: 'All', searchDemo: 'French index with accent folding, stop words and one typo per word. Try “casqe” or “baskts”.',
         regT: 'Create an account', firstN: 'First name', lastN: 'Last name', pwHint: 'At least 12 characters', cgu: 'I accept the terms of use and the privacy policy.', newsOpt: 'Send me the newsletter (optional).', regDone: 'Account created. Please confirm your email address.', haveAccount: 'Already have an account?', mustCgu: 'Accept the terms to create an account.', exists: 'An account already uses this address.', pwShort: 'Use at least 12 characters for your password.',
         verifyB: e => `Confirm your email address: we sent a link to ${e}.`, resend: 'Resend', openMail: 'Open the email', resent: 'Email sent again',
         favT: 'My wishlist', favEmpty: 'Nothing saved yet', favEmptyS: 'Tap the heart on a product to keep it here.',
@@ -8081,7 +8110,7 @@
         revT: 'Your review', revRate: 'Your rating', revText: 'Your comment', revNote: 'Reviews are published after moderation, usually within 48 hours.', revSend: 'Post my review', revSent: 'Thanks! Your review is awaiting moderation.', revMin: 'Choose a rating and write at least 10 characters.',
         retT: 'Request a return', retWhich: 'Items to return', retWhy: 'Reason', retAddr: 'Return address', retLabel: 'We will email you a prepaid label. Refunds are made within 14 days of receipt.', retSend: 'Send request', retSent: id => `Return ${id} requested`, retNone: 'Select at least one item.', retSt: { requested: 'Return in progress', refunded: 'Refunded' }, reasons: { size: 'Wrong size', defect: 'Faulty item', desc: 'Not as described', mind: 'Changed my mind' }, retH: 'Returns',
         sizeT: 'Size guide', sizeNote: 'If you are between two sizes, size up.', chest: 'Chest', length: 'Length',
-        footShop: 'Shop', footHelp: 'Help', footLegal: 'Legal', mentions: 'Legal notice', cgv: 'Terms of sale', priv: 'Privacy policy', cookies: 'Cookies', withdraw: 'Right of withdrawal', delivery: 'Delivery and tracking', returnsL: 'Returns and refunds', footTag: 'From Jaipur to Papeete, with care.', hosted: 'Hosted in the European Union', footBlurb: 'The marketplace for verified Indian sellers: electronics, fashion, home, beauty, sports and more, delivered to France.', notFound: 'Page not found', back: 'Back to home', allCats: 'All categories', see: 'View',
+        footShop: 'Shop', footHelp: 'Help', footLegal: 'Legal', mentions: 'Legal notice', cgv: 'Terms of sale', priv: 'Privacy policy', cookies: 'Cookies', withdraw: 'Right of withdrawal', delivery: 'Delivery and tracking', returnsL: 'Returns and refunds', footTag: 'From Jaipur to Papeete, with care.', hosted: 'Hosted in the European Union', footBlurb: 'The marketplace for verified Indian suppliers: electronics, fashion, home, beauty, sports and more, delivered to France.', notFound: 'Page not found', back: 'Back to home', allCats: 'All categories', see: 'View',
       }
     };
     const t = (k, ...a) => { const v = TX[S.locale]?.[k] ?? TX.fr[k]; return typeof v === 'function' ? v(...a) : (v ?? k); };
@@ -8536,7 +8565,7 @@
       if (!nx) return '';
       if (SHIPPED_SET.includes(sh.status)) return `<div><button type="button" class="demo-btn" data-act="advance" data-o="${o.id}" data-s="${sh.id}">${ic('refresh', 's')} DEMO · carrier webhook → ${SLABEL[nx].en}</button></div>`;
       if (sh.handler === 'supplier' || (sh.handler === 'hub' && sh.legs.some(g => g.status !== 'to_hub')))
-        return `<div class="pnote"><span class="tag">Demo</span><span>Waiting for the seller. Pack and ship this parcel in Seller Studio.</span><div><button type="button" class="demo-btn" data-act="goSupplier" data-sup="${sh.handler === 'hub' ? sh.legs.find(g => g.status !== 'to_hub').sup : sh.sups[0]}">Open supplier portal →</button></div></div>`;
+        return `<div class="pnote"><span class="tag">Demo</span><span>Waiting for the supplier. Pack and ship this parcel in Supplier Studio.</span><div><button type="button" class="demo-btn" data-act="goSupplier" data-sup="${sh.handler === 'hub' ? sh.legs.find(g => g.status !== 'to_hub').sup : sh.sups[0]}">Open supplier portal →</button></div></div>`;
       return `<div class="pnote"><span class="tag">Demo</span><span>${sh.handler === 'hub' ? 'Goods are at the Chennai hub. Dispatch the consolidated parcel from the admin order page.' : 'The EU warehouse picks and ships this order from the admin order page.'}</span><div><button type="button" class="demo-btn" data-act="goAdmin" data-to="admin/order/${o.id}">Open admin order →</button></div></div>`;
     }
     function OrderPage(id, fresh) {
@@ -8674,13 +8703,13 @@
       if (k === 'delivery') return {
         icon: 'truck', group: 'help', title: tr('Livraison et suivi', 'Delivery and tracking'),
         lead: eu ? tr('Vos articles partent de notre entrepôt de Roissy et sont suivis jusqu’à votre porte.', 'Your items ship from our warehouse near Paris and are tracked to your door.')
-          : tr('Chaque colis est suivi de l’atelier du vendeur, en Inde, jusqu’à votre porte. TVA et droits de douane sont déjà payés : rien à régler à la livraison.', 'Each parcel is tracked from the seller’s workshop in India to your door. VAT and import duties are already paid: nothing to pay on delivery.'),
+          : tr('Chaque colis est suivi de l’atelier du vendeur, en Inde, jusqu’à votre porte. TVA et droits de douane sont déjà payés : rien à régler à la livraison.', 'Each parcel is tracked from the supplier’s workshop in India to your door. VAT and import duties are already paid: nothing to pay on delivery.'),
         cta: [tr('Suivre mes commandes', 'Track my orders'), myOrders],
         facts: [['truck', dayRange(std.min, std.max), tr('Livraison standard', 'Standard delivery'), tr(`${E(std.price)}, offerte dès ${E(std.free)}`, `${E(std.price)}, free over ${E(std.free)}`)],
         ['clock', dayRange(exp.min, exp.max), 'Express', `${E(exp.price)} · ${esc(exp.carrier)}`],
         ['shield', '0 €', tr('à payer à la livraison', 'to pay on delivery'), eu ? tr('TVA française incluse', 'French VAT included') : tr('TVA et droits inclus', 'VAT and duties included')]],
         steps: (eu ? [[tr('Préparé à Roissy', 'Packed near Paris'), tr('Votre commande est préparée sous 1 jour ouvré.', 'Your order is packed within 1 business day.')]]
-          : [[tr('Préparé par le vendeur', 'Packed by the seller'), tr('L’atelier emballe votre article, en général sous 1 à 3 jours ouvrés.', 'The workshop packs your item, usually within 1–3 business days.')],
+          : [[tr('Préparé par le vendeur', 'Packed by the supplier'), tr('L’atelier emballe votre article, en général sous 1 à 3 jours ouvrés.', 'The workshop packs your item, usually within 1–3 business days.')],
           ...(M.cons ? [[tr('Regroupé à Chennai', 'Combined in Chennai'), tr('Vos articles sont réunis en un seul colis.', 'Your items are combined into one parcel.')]] : [])])
           .concat([[tr('Expédié', 'Shipped'), tr(`Remis à ${std.carrier} (standard) ou ${exp.carrier} (express). Vous recevez le numéro de suivi par e-mail.`, `Handed to ${std.carrier} (standard) or ${exp.carrier} (express). You get the tracking number by email.`)]],
             eu ? [] : [[tr('Dédouanement', 'Customs'), tr('Le colis passe la douane en France. Les droits sont déjà réglés.', 'The parcel clears French customs. Duties are already paid.')]],
@@ -8690,7 +8719,7 @@
           rows: [[tr('Standard', 'Standard'), std.carrier, dayRange(std.min, std.max), tr(`${E(std.price)} · offerte dès ${E(std.free)}`, `${E(std.price)} · free over ${E(std.free)}`)], ['Express', exp.carrier, dayRange(exp.min, exp.max), E(exp.price)]],
           note: tr('Délais en jours ouvrés après expédition. La date exacte est affichée sur chaque produit et au paiement.', 'Times are business days after dispatch. The exact date is shown on each product and at checkout.')
         },
-        faq: [...(M.split ? [[tr('Pourquoi ma commande arrive en plusieurs colis ?', 'Why does my order arrive in several parcels?'), tr('Chaque vendeur expédie depuis son propre atelier. Chaque colis a sa date estimée et son numéro de suivi.', 'Each seller ships from its own workshop. Every parcel has its own estimated date and tracking number.')]] : []),
+        faq: [...(M.split ? [[tr('Pourquoi ma commande arrive en plusieurs colis ?', 'Why does my order arrive in several parcels?'), tr('Chaque vendeur expédie depuis son propre atelier. Chaque colis a sa date estimée et son numéro de suivi.', 'Each supplier ships from its own workshop. Every parcel has its own estimated date and tracking number.')]] : []),
         [tr('Vais-je payer des frais de douane ?', 'Will I pay customs fees?'), tr('Non. La TVA et les droits sont inclus dans le prix affiché et réglés à la commande.', 'No. VAT and duties are included in the price shown and paid when you order.')],
         [tr('Où suivre mon colis ?', 'Where can I track my parcel?'), tr('Dans Mon compte › Commandes, et dans les e-mails envoyés à chaque étape.', 'In My account › Orders, and in the emails we send at every step.')],
         [tr('Mon colis est en retard, que faire ?', 'My parcel is late. What should I do?'), tr('Si la date estimée est dépassée, écrivez-nous : nous relançons le transporteur et vous tenons informé.', 'If the estimated date has passed, write to us: we chase the carrier and keep you posted.')]],
@@ -9108,7 +9137,7 @@
     const en = c => eur(c, 'en');
     const dshort = ts => dfmt(ts, 'en', { day: 'numeric', month: 'short' });
     const stPill = (s, map) => { const [cls, label] = map[s] || ['', s]; return `<span class="pill dot ${cls}">${label}</span>`; };
-    const SHIP_PILL = { CONFIRMED: ['warn', 'Awaiting seller'], PREPARED: ['info', 'Packed'], SHIPPED: ['info', 'Shipped'], IN_TRANSIT: ['info', 'In transit'], CUSTOMS: ['acc', 'Customs'], DELIVERED: ['ok', 'Delivered'] };
+    const SHIP_PILL = { CONFIRMED: ['warn', 'Awaiting supplier'], PREPARED: ['info', 'Packed'], SHIPPED: ['info', 'Shipped'], IN_TRANSIT: ['info', 'In transit'], CUSTOMS: ['acc', 'Customs'], DELIVERED: ['ok', 'Delivered'] };
 
     function BO({ area, org, meta, nav, base, cur, body, switcher = '', note = '', out = '' }) {
       return `<div class="bo"><aside class="side">
@@ -9186,7 +9215,7 @@
       const imp = me_.imp ? `<div class="alert warn">${ic('alert')}<div><b>Viewing as ${esc(s.name)}</b><small>You are signed in as an admin. Everything below is what this supplier sees.</small></div><button type="button" class="btn sm" data-act="impExit">Back to admin</button></div>` : '';
       const out = me_.imp ? '' : `<button type="button" class="linkbtn small" data-act="supOut">Sign out</button>`;
       return BO({
-        area: 'Seller Studio', org: s.name, meta: `${esc(who)} · ${ic('lock', 's')} 2FA on`, nav, base: 'supplier', cur: view || '', body: imp + body, out,
+        area: 'Supplier Studio', org: s.name, meta: `${esc(who)} · ${ic('lock', 's')} 2FA on`, nav, base: 'supplier', cur: view || '', body: imp + body, out,
         note: `<span class="ptag">Tenant scoping</span><span>This account only sees ${esc(s.name)}’s own orders, products and money.</span>`
       });
     }
@@ -9318,13 +9347,13 @@
       modal(`Statement · ${s.name} · ${p.label}`, `<div class="tscroll"><table class="tbl"><thead><tr><th>Order</th><th>SKU</th><th class="n">Qty</th><th class="n">Unit (INR)</th><th class="n">Line</th></tr></thead><tbody>${p.lines.map(x => `<tr${x.refunded ? ' class="blocked"' : ''}><td>${x.o}</td><td class="mono">${x.ln.pid}</td><td class="n">${x.ln.qty}</td><td class="n">${inr(x.ln.cost)}</td><td class="n">${x.refunded ? 'returned' : inr(x.ln.cost * x.ln.qty)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="4"><b>Total payable</b></td><td class="n"><b>${inr(p.amount)}</b></td></tr></tfoot></table></div><p class="hint">Unit prices come from the supplier-cost snapshot stored on each order line, so later price changes never alter a past statement.</p>`, `<button type="button" class="btn ghost" data-act="closeModal">Close</button>`, 'wide');
     };
 
-    /* ---------- sign-in for sellers and admin: separate URLs, separate sessions ---------- */
+    /* ---------- sign-in for suppliers and admin: separate URLs, separate sessions ---------- */
     const DEMO = { sup: 'demo-supplier-2026', adm: 'demo-admin-2026', otp: '123456', admEmail: 'sophie.laurent@ariyai.example' };
     const pwOk = (u, pw, dflt) => u.pw ? u.pw === hash(pw) : pw === dflt;
     const AuthLogo = tag => `<div class="spread"><a class="logo" href="#/shop">ARIYAI</a>${tag ? `<span class="tag2">${tag}</span>` : ''}</div>`;
     const AuthErr = e => e ? `<p class="err" role="alert">${ic('alert', 's')} ${esc(e)}</p>` : '';
     function authDone(area) { const n = S.ui.nextA?.[area]; if (S.ui.nextA) delete S.ui.nextA[area]; go(n || area); }
-    const OtpCard = (area, a) => `${AuthLogo(area === 'admin' ? 'Back office' : 'Seller Studio')}<h1>Two-step verification</h1>
+    const OtpCard = (area, a) => `${AuthLogo(area === 'admin' ? 'Back office' : 'Supplier Studio')}<h1>Two-step verification</h1>
     <p class="small">Enter the 6-digit code from your authenticator app for <b>${esc(a.email)}</b>.</p>
     <div class="pnote"><span class="tag">Demo</span><span>Use the code <b class="mono">${DEMO.otp}</b>.</span></div>
     <form class="stack" data-form="otp" novalidate><input type="hidden" name="area" value="${area}">
@@ -9334,19 +9363,19 @@
 
     function SupLogin() {
       const a = S.ui.sl ??= { step: 'pw', email: '', err: null };
-      const card = a.step === 'otp' ? OtpCard('supplier', a) : `${AuthLogo('Seller Studio')}<h1>Seller sign in</h1>
-      <div class="pnote"><span class="tag">Demo</span><span>Seed sellers: arjun@hyderabadpearl.example or meera@jaipur-heritage.example, password <span class="mono">${DEMO.sup}</span>.</span><div class="testcards">${S.suppliers.filter(supActive).map(s => `<button type="button" class="demo-btn" data-act="demoSup" data-sup="${s.id}">Sign in as ${esc(s.name)}</button>`).join('')}</div></div>
+      const card = a.step === 'otp' ? OtpCard('supplier', a) : `${AuthLogo('Supplier Studio')}<h1>Supplier sign in</h1>
+      <div class="pnote"><span class="tag">Demo</span><span>Seed suppliers: arjun@hyderabadpearl.example or meera@jaipur-heritage.example, password <span class="mono">${DEMO.sup}</span>.</span><div class="testcards">${S.suppliers.filter(supActive).map(s => `<button type="button" class="demo-btn" data-act="demoSup" data-sup="${s.id}">Sign in as ${esc(s.name)}</button>`).join('')}</div></div>
       <form class="stack" data-form="supLogin" novalidate>
         <label class="field"><span>Work email</span><input class="input" id="sl-email" name="email" type="email" autocomplete="email" value="${esc(a.email || 'arjun@hyderabadpearl.example')}"></label>
         <label class="field"><span>Password</span><input class="input" id="sl-pw" name="pw" type="password" autocomplete="current-password" value="${DEMO.sup}"></label>
         ${AuthErr(a.err)}<button class="btn lg block" type="submit">Sign in</button></form>`;
       return `<div class="authpg"><div class="authpg-in"><div class="authbox">${card}</div>
-      ${a.step === 'otp' ? '' : `<div class="sellbox"><b>New to selling on ARIYAI?</b><a class="linkbtn" href="#/supplier/register">Create a free seller account</a></div><a class="linkbtn small" href="#/shop">← Back to the shop</a>`}</div></div>`;
+      ${a.step === 'otp' ? '' : `<div class="sellbox"><b>New to selling on ARIYAI?</b><a class="linkbtn" href="#/supplier/register">Create a free supplier account</a></div><a class="linkbtn small" href="#/shop">← Back to the shop</a>`}</div></div>`;
     }
     FORMS.supLogin = f => {
       const a = S.ui.sl ??= { step: 'pw' }, email = (f.email || '').trim().toLowerCase();
       const u = supByEmail(email)?.users.find(x => x.email === email);
-      if (!u || !pwOk(u, f.pw || '', DEMO.sup)) { a.err = 'Incorrect email or password.'; a.email = email; log('audit', `Seller sign-in failed · ${email || '(empty)'}`); return render(); }
+      if (!u || !pwOk(u, f.pw || '', DEMO.sup)) { a.err = 'Incorrect email or password.'; a.email = email; log('audit', `Supplier sign-in failed · ${email || '(empty)'}`); return render(); }
       Object.assign(a, { step: 'otp', email, err: null }); render();
     };
     FORMS.otp = f => {
@@ -9367,12 +9396,12 @@
     A.demoAdm = () => { S.admSession = DEMO.admEmail; S.ui.al = null; log('api', 'Demo shortcut · signed in as the admin'); authDone('admin'); };
     A.supOut = () => { log('api', `POST /api/supplier/auth/logout · ${S.supSession}`); S.supSession = null; S.impersonate = false; go('supplier/login'); };
     A.admOut = () => { log('audit', `Admin signed out · ${S.admSession}`); S.admSession = null; S.impersonate = false; go('admin/login'); };
-    A.impExit = () => { S.impersonate = false; go('admin/suppliers'); };
+    A.impExit = () => { S.impersonate = false; const x = sup(S.supView); go(x && !supActive(x) ? 'admin/onboarding/' + x.id : 'admin/suppliers'); };
 
     function SupRegister() {
       const a = S.ui.sr ??= { step: 'email', email: '', err: null };
       const cats = ['Indian fashion', 'Jewellery', 'Home & handicrafts', 'Puja & spiritual', 'Spices & tea', 'Ayurveda & wellness'];
-      const left = a.step === 'form' ? `${AuthLogo('Seller Studio')}<h1>Tell us about your business</h1>
+      const left = a.step === 'form' ? `${AuthLogo('Supplier Studio')}<h1>Tell us about your business</h1>
       <div class="stepper"><span>1 · Email</span><span class="on">2 · Your business</span><span>3 · Review</span></div>
       <form class="stack" data-form="srApply" novalidate>
         <label class="field"><span>Company name</span><input class="input" id="sr-name" name="name" value="Coastal Gadgets Pvt Ltd"></label>
@@ -9382,14 +9411,15 @@
         <div class="field"><span>What do you sell?</span><div class="row">${cats.map((c, i) => `<label class="check"><input type="checkbox" name="cat_${i}" value="${c}" ${i < 2 ? 'checked' : ''}> ${c}</label>`).join('')}</div></div>
         <label class="field"><span>Dispatch time (business days)</span><input class="input" id="sr-h" name="handling" type="number" min="1" max="15" value="4"></label>
         <label class="field"><span>Password</span><input class="input" id="sr-pw" name="pw" type="password" autocomplete="new-password" value="ma-phrase-secrete"><span class="hint">At least 12 characters. You will enrol an authenticator app at first sign-in.</span></label>
-        <label class="check"><input type="checkbox" name="terms" id="sr-terms"><span class="small">I have authority to bind this business and I accept the seller terms.</span></label>
+        <label class="check"><input type="checkbox" name="terms" id="sr-terms"><span class="small">I have authority to bind this business and I accept the supplier terms.</span></label>
+        <p class="hint">After you submit, upload your GST certificate, PAN card, Import Export Code, bank proof and company registration. Our team checks them before your account opens.</p>
         ${AuthErr(a.err)}<button class="btn round lg block" type="submit">Submit application</button></form>
       <div class="small"><button type="button" class="linkbtn" data-act="srBack">← Change email</button></div>`
-        : `${AuthLogo('Seller Studio')}<h1>Let us create your free seller account</h1>
+        : `${AuthLogo('Supplier Studio')}<h1>Let us create your free supplier account</h1>
       <form class="stack" data-form="srEmail" novalidate>
         <label class="field"><span>Enter an email. Work email preferred.</span><input class="input" id="sr-email" name="email" type="email" autocomplete="email" placeholder="Enter email address" value="${esc(a.email)}"></label>
         ${AuthErr(a.err)}<button class="btn round lg block" type="submit">Get started</button></form>
-      <p>Already a seller? <a class="linkbtn" href="#/supplier/login">Sign in</a></p>
+      <p>Already a supplier? <a class="linkbtn" href="#/supplier/login">Sign in</a></p>
       <hr style="border:0;border-top:1px solid var(--line);width:100%">
       <p class="small muted">By clicking Get started, you agree to ARIYAI’s <a class="linkbtn" href="#/shop/legal/cgv">terms</a> and <a class="linkbtn" href="#/shop/legal/privacy">privacy notice</a>. You agree that you are creating this account on behalf of your business and have authority to bind it.</p>
       <a class="linkbtn small" href="#/shop">← Back to the shop</a>`;
@@ -9400,7 +9430,7 @@
     FORMS.srEmail = f => {
       const a = S.ui.sr ??= {}, email = (f.email || '').trim().toLowerCase();
       if (!/^\S+@\S+\.\S+$/.test(email)) { a.err = 'Enter a valid email address.'; return render(); }
-      if (supByEmail(email)) { a.err = 'A seller account already uses this address. Sign in instead.'; a.email = email; return render(); }
+      if (supByEmail(email)) { a.err = 'A supplier account already uses this address. Sign in instead.'; a.email = email; return render(); }
       Object.assign(a, { step: 'form', email, err: null }); render();
     };
     A.srBack = () => { S.ui.sr = { step: 'email', email: S.ui.sr?.email || '', err: null }; render(); };
@@ -9411,33 +9441,35 @@
       if (!/^\d{2}[A-Z0-9]{13}$/i.test((f.gst || '').trim())) { a.err = 'The GST number should be 15 characters, for example 33AAAAA0000A1Z5.'; return render(); }
       if (!cats.length) { a.err = 'Pick at least one product group.'; return render(); }
       if ((f.pw || '').length < 12) { a.err = 'Use at least 12 characters for your password.'; return render(); }
-      if (!f.terms) { a.err = 'Accept the seller terms to continue.'; return render(); }
+      if (!f.terms) { a.err = 'Accept the supplier terms to continue.'; return render(); }
       const id = norm(name).replace(/[^a-z]/g, '').slice(0, 3) + rid(2);
       S.suppliers.push({
         id, name, city: (f.city || '').trim(), state: (f.state || '').trim(), handling: +f.handling || 3, contact: f.contact.trim(), email: a.email, phone: (f.phone || '').trim(), gst: f.gst.trim().toUpperCase(), cats,
-        users: [{ name: f.contact.trim(), email: a.email, tfa: false, pw: hash(f.pw) }], pickup: '', since: now(), appliedAt: now(), status: 'pending'
+        users: [{ name: f.contact.trim(), email: a.email, tfa: false, pw: hash(f.pw) }], pickup: '', since: now(), appliedAt: now(), status: 'pending',
+        docs: { gst: { f: `GST-certificate-${f.gst.trim().toUpperCase()}.pdf`, st: 'uploaded', at: now() }, pan: { f: 'PAN-card.pdf', st: 'uploaded', at: now() }, iec: { f: '', st: 'missing' }, bank: { f: 'cancelled-cheque.jpg', st: 'uploaded', at: now() }, reg: { f: '', st: 'missing' } },
+        notes: [], hist: [{ at: now(), who: f.contact.trim(), text: 'Applied from the shop' }]
       });
       log('api', `POST /api/supplier/applications · ${name} · status pending · supplier_id=${id}`);
-      log('audit', `Seller application received · ${name}`);
-      mail(a.email, 'We received your ARIYAI seller application', `Hello ${f.contact.trim().split(' ')[0]},\n\nThanks for applying to sell on ARIYAI. Our team reviews every application, usually within 2 business days. We will email you as soon as ${name} is approved.`, { lang: 'en', from: OPS_FROM });
-      mail(DEMO.admEmail, `New seller application: ${name}`, `${name} (${f.city}, ${f.state}) applied to sell on ARIYAI.\nGST ${f.gst}\nProduct groups: ${cats.join(', ')}\n\nReview it under Suppliers in the back office.`, { lang: 'en', from: OPS_FROM });
+      log('audit', `Supplier application received · ${name}`);
+      mail(a.email, 'We received your ARIYAI supplier application', `Hello ${f.contact.trim().split(' ')[0]},\n\nThanks for applying to sell on ARIYAI. Our team reviews every application, usually within 2 business days. We will email you as soon as ${name} is approved.`, { lang: 'en', from: OPS_FROM });
+      mail(DEMO.admEmail, `New supplier application: ${name}`, `${name} (${f.city}, ${f.state}) applied to sell on ARIYAI.\nGST ${f.gst}\nProduct groups: ${cats.join(', ')}\n\nReview it under Supplier onboarding in the back office.`, { lang: 'en', from: OPS_FROM });
       S.supSession = a.email; S.impersonate = false; S.supView = id; S.ui.sr = null;
       go('supplier/pending');
     };
     function SupPending() {
       const s = supUser().sup, rejected = s.status === 'rejected';
       const flow = ['Application received', 'Admin review', 'Approved'];
-      return `<div class="authpg"><div class="authpg-in"><div class="authbox">${AuthLogo('Seller Studio')}
-      <h1>${rejected ? 'Application not approved' : 'Application under review'}</h1>
+      return `<div class="authpg"><div class="authpg-in"><div class="authbox">${AuthLogo('Supplier Studio')}
+      <h1>${rejected ? 'Application not approved' : s.status === 'info' ? 'We need a little more information' : 'Application under review'}</h1>
       <p>${rejected ? `We could not approve ${esc(s.name)}: ${esc(s.reason || 'no reason given')}. Reply to the email we sent to ${esc(s.email)} to talk about next steps.` : `Thanks, ${esc(s.contact.split(' ')[0])}. Our team is reviewing ${esc(s.name)}. We will email ${esc(s.email)} as soon as your account is approved, usually within 2 business days.`}</p>
-      ${rejected ? '' : `<div class="stepper">${flow.map((x, i) => `<span class="${i < 2 ? 'on' : ''}">${i < 1 ? '✓ ' : ''}${x}</span>`).join('')}</div>`}
-      <div class="row"><button type="button" class="btn ghost" data-act="supOut">Sign out</button>${rejected ? '' : `<button type="button" class="demo-btn" data-act="goAdmin" data-to="admin/suppliers">DEMO · open admin to approve</button>`}</div></div></div></div>`;
+      ${rejected ? '' : `<div class="stepper">${flow.map((x, i) => `<span class="${i < 2 ? 'on' : ''}">${i < 1 ? '✓ ' : ''}${x}</span>`).join('')}</div>${onbSupplierPanel(s)}`}
+      <div class="row">${supUser().imp ? `<button type="button" class="btn ghost" data-act="impExit">← Back to onboarding</button>` : `<button type="button" class="btn ghost" data-act="supOut">Sign out</button>${rejected ? '' : `<button type="button" class="demo-btn" data-act="goAdmin" data-to="admin/onboarding/${s.id}">DEMO · open admin to review</button>`}`}</div></div></div></div>`;
     }
 
     function AdmLogin() {
       const a = S.ui.al ??= { step: 'pw', email: '', err: null };
       const card = a.step === 'otp' ? OtpCard('admin', a) : `${AuthLogo('Back office')}<h1>Admin sign in</h1>
-      <div class="pnote"><span class="tag">Demo</span><span>${DEMO.admEmail}, password <span class="mono">${DEMO.adm}</span>. In production this page lives on its own address and is never linked from the shop or the seller portal.</span><div><button type="button" class="demo-btn" data-act="demoAdm">DEMO · sign in as ${ADMIN}</button></div></div>
+      <div class="pnote"><span class="tag">Demo</span><span>${DEMO.admEmail}, password <span class="mono">${DEMO.adm}</span>. In production this page lives on its own address and is never linked from the shop or the supplier portal.</span><div><button type="button" class="demo-btn" data-act="demoAdm">DEMO · sign in as ${ADMIN}</button></div></div>
       <form class="stack" data-form="admLogin" novalidate>
         <label class="field"><span>Email</span><input class="input" id="al-email" name="email" type="email" autocomplete="username" value="${esc(a.email || DEMO.admEmail)}"></label>
         <label class="field"><span>Password</span><input class="input" id="al-pw" name="pw" type="password" autocomplete="current-password" value="${DEMO.adm}"></label>
@@ -9479,7 +9511,7 @@
       if (view === 'login') return AdmLogin();
       const exc = exceptions().length, fa = fxAlerts().length && !S.ui.fxIgnored ? '!' : 0;
       const apps = S.suppliers.filter(x => x.status === 'pending').length;
-      const nav = [['', 'Dashboard', 'home'], ['sheets', 'Price lists', 'file', S.sheets.filter(x => x.status === 'submitted').length], ['pricing', 'Pricing & FX', 'coins', fa], ['catalog', 'Catalog & translation', 'globe', transCount()], ['orders', 'Orders', 'box'], ['exceptions', 'Exceptions', 'alert', exc], ['reviews', 'Reviews', 'star', S.reviews.filter(x => x.status === 'pending').length], ['suppliers', 'Sellers', 'users', apps], ['reports', 'Reports', 'chart'], ['settings', 'Settings', 'gear']];
+      const nav = [['', 'Dashboard', 'home'], ['sheets', 'Price lists', 'file', S.sheets.filter(x => x.status === 'submitted').length], ['pricing', 'Pricing & FX', 'coins', fa], ['catalog', 'Catalog & translation', 'globe', transCount()], ['orders', 'Orders', 'box'], ['exceptions', 'Exceptions', 'alert', exc], ['reviews', 'Reviews', 'star', S.reviews.filter(x => x.status === 'pending').length], ['onboarding', 'Supplier onboarding', 'shield', apps], ['suppliers', 'Suppliers', 'users'], ['reports', 'Reports', 'chart'], ['settings', 'Settings', 'gear']];
       const cur = { sheet: 'sheets', translate: 'catalog', order: 'orders' }[view] ?? (view || '');
       let body;
       switch (view) {
@@ -9493,6 +9525,7 @@
         case 'exceptions': body = AdmExceptions(); break;
         case 'reviews': body = AdmReviews(); break;
         case 'suppliers': body = AdmSuppliers(); break;
+        case 'onboarding': body = AdmOnboarding(a); break;
         case 'reports': body = AdmReports(); break;
         case 'settings': body = AdmSettings(); break;
         default: body = AdmDash();
@@ -9517,7 +9550,7 @@
       const apps = S.suppliers.filter(x => x.status === 'pending');
       const alerts = [
         extraAlerts(),
-        apps.length && `<div class="alert warn">${ic('users')}<div><b>${apps.length} seller application${apps.length > 1 ? 's' : ''} waiting</b><small>${apps.map(x => esc(x.name)).join(' · ')}</small></div><a class="btn sm" href="#/admin/suppliers">Review</a></div>`,
+        apps.length && `<div class="alert warn">${ic('users')}<div><b>${apps.length} supplier application${apps.length > 1 ? 's' : ''} waiting</b><small>${apps.map(x => esc(x.name)).join(' · ')}</small></div><a class="btn sm" href="#/admin/onboarding">Review</a></div>`,
         subs.length && `<div class="alert warn">${ic('file')}<div><b>${subs.length} price list${subs.length > 1 ? 's' : ''} waiting for approval</b><small>${subs.map(x => `${x.id} from ${sup(x.sup).name}`).join(' · ')}</small></div><a class="btn sm" href="#/admin/sheet/${subs[0].id}">Review</a></div>`,
         fa.length && !S.ui.fxIgnored && `<div class="alert bad">${ic('coins')}<div><b>Rupee moved ${pct(Math.max(...fa.map(x => Math.abs(x.drift))))} against locked prices</b><small>${fa.length} products are past the ${S.settings.fxAlert}% threshold.</small></div><a class="btn sm" href="#/admin/pricing">Reprice</a></div>`,
         exc.length && `<div class="alert info">${ic('alert')}<div><b>${exc.length} exceptions</b><small>${uniq(exc.map(e => e.kind)).join(' · ')}</small></div><a class="btn sm ghost" href="#/admin/exceptions">Open queue</a></div>`,
@@ -9905,11 +9938,11 @@
     /* suppliers */
     function AdmSuppliers() {
       const pend = S.suppliers.filter(s => s.status === 'pending'), rej = S.suppliers.filter(s => s.status === 'rejected');
-      const apps = pend.length ? card(`Seller applications · ${pend.length}`, `<div class="stack">${pend.map(s => `<div class="supcard"><b>${esc(s.name)}</b><dl><dt>Location</dt><dd>${esc(s.city)}, ${esc(s.state)}, India</dd><dt>Contact</dt><dd>${esc(s.contact)} · <span class="mono xs">${esc(s.email)}</span>${s.phone ? ` · ${esc(s.phone)}` : ''}</dd><dt>GST number</dt><dd class="mono">${esc(s.gst || '—')}</dd><dt>Sells</dt><dd>${esc((s.cats || []).join(', ') || '—')}</dd><dt>Handling</dt><dd>${s.handling} business days</dd><dt>Applied</dt><dd>${dtime(s.appliedAt || s.since)}</dd></dl>
+      const apps = pend.length ? card(`Supplier applications · ${pend.length}`, `<div class="stack">${pend.map(s => `<div class="supcard"><b>${esc(s.name)}</b><dl><dt>Location</dt><dd>${esc(s.city)}, ${esc(s.state)}, India</dd><dt>Contact</dt><dd>${esc(s.contact)} · <span class="mono xs">${esc(s.email)}</span>${s.phone ? ` · ${esc(s.phone)}` : ''}</dd><dt>GST number</dt><dd class="mono">${esc(s.gst || '—')}</dd><dt>Sells</dt><dd>${esc((s.cats || []).join(', ') || '—')}</dd><dt>Handling</dt><dd>${s.handling} business days</dd><dt>Applied</dt><dd>${dtime(s.appliedAt || s.since)}</dd></dl>
         <div class="row"><button type="button" class="btn ok sm" data-act="supApprove" data-sup="${s.id}">${ic('check', 's')} Approve</button><button type="button" class="btn ghost sm" data-act="supReject" data-sup="${s.id}">Reject</button></div></div>`).join('')}</div>`, '', 'alert-card') : '';
       const rejNote = rej.length ? `<p class="small muted">Rejected applications: ${rej.map(s => `${esc(s.name)} (${esc(s.reason || 'no reason given')})`).join(' · ')}</p>` : '';
-      return PH('Sellers', 'Sellers you have agreed prices with. Each has its own users, fulfilment profile and handling time.', `<button type="button" class="btn" data-act="supNew">${ic('plus', 's')} Onboard a seller</button>`)
-        + apps + rejNote
+      return PH('Suppliers', 'Suppliers you have agreed prices with. Each has its own users, fulfilment profile and handling time.', `<button type="button" class="btn" data-act="supNew">${ic('plus', 's')} Onboard a supplier</button>`)
+        + (pend.length ? `<div class="alert warn">${ic('shield')}<div><b>${pend.length} supplier application${pend.length > 1 ? 's' : ''} to review</b><small>${pend.map(x => esc(x.name)).join(' · ')}</small></div><a class="btn sm" href="#/admin/onboarding">Open onboarding</a></div>` : '')
         + `<div class="cols even">${S.suppliers.filter(supActive).map(s => {
           const ps = S.products.filter(p => p.sup === s.id), live = ps.filter(p => p.status === 'live').length, open = S.sheets.filter(x => x.sup === s.id && x.status === 'submitted').length;
           return card(esc(s.name), `<div class="supcard"><dl><dt>Location</dt><dd>${esc(s.city)}, ${esc(s.state)}, India</dd><dt>Pickup</dt><dd>${esc(s.pickup || '—')}</dd><dt>Contact</dt><dd>${esc(s.contact)} · <span class="mono xs">${esc(s.email)}</span></dd><dt>Handling</dt><dd>${s.handling} business days</dd><dt>Fulfilment</dt><dd>${MODES[S.settings.mode].name} (platform default)</dd><dt>Products</dt><dd>${live} live · ${ps.length - live} pending</dd><dt>Price lists</dt><dd>${open ? `<span class="pill warn">${open} awaiting approval</span>` : 'none open'}</dd></dl>
@@ -9932,8 +9965,8 @@
 
     A.supApprove = d => {
       const s = sup(d.sup); s.status = 'active'; s.approvedAt = now();
-      mail(s.email, 'Your ARIYAI seller account is approved', `Hello ${s.contact.split(' ')[0]},\n\nGood news: ${s.name} is approved. Sign in to Seller Studio and upload your first price list.`, { lang: 'en', from: OPS_FROM, cta: 'Sign in to Seller Studio', act: 'supLogin' });
-      log('audit', `Seller approved · ${s.name} by ${ADMIN}`);
+      mail(s.email, 'Your ARIYAI supplier account is approved', `Hello ${s.contact.split(' ')[0]},\n\nGood news: ${s.name} is approved. Sign in to Supplier Studio and upload your first price list.`, { lang: 'en', from: OPS_FROM, cta: 'Sign in to Supplier Studio', act: 'supLogin' });
+      log('audit', `Supplier approved · ${s.name} by ${ADMIN}`);
       render(); toast(`${s.name} approved, invite sent`);
     };
     A.supReject = d => modal('Reject application', `<p class="small">${esc(sup(d.sup).name)} will be emailed the reason.</p><label class="field"><span>Reason</span><select class="input" id="sj-why"><option>GST number could not be verified</option><option>Product range is not a fit for the shop</option><option>Application incomplete</option></select></label>`,
@@ -9941,10 +9974,217 @@
     A.supRejectGo = d => {
       const s = sup(d.sup), why = $('#sj-why').value;
       s.status = 'rejected'; s.reason = why;
-      mail(s.email, 'About your ARIYAI seller application', `Hello ${s.contact.split(' ')[0]},\n\nWe could not approve ${s.name} at this time: ${why}. Reply to this email if you would like to talk it through.`, { lang: 'en', from: OPS_FROM });
-      log('audit', `Seller rejected · ${s.name} · ${why}`);
-      closeModal(); render(); toast('Application rejected, seller notified');
+      mail(s.email, 'About your ARIYAI supplier application', `Hello ${s.contact.split(' ')[0]},\n\nWe could not approve ${s.name} at this time: ${why}. Reply to this email if you would like to talk it through.`, { lang: 'en', from: OPS_FROM });
+      log('audit', `Supplier rejected · ${s.name} · ${why}`);
+      closeModal(); render(); toast('Application rejected, supplier notified');
     };
+
+    /* ---------- supplier onboarding: verify documents, then approve, ask for more, or reject ---------- */
+    const ONB_DOCS = [
+      ['gst', 'GST registration certificate', 'The GST number and legal name match the application.'],
+      ['pan', 'PAN card of the business', 'The name matches the company name.'],
+      ['iec', 'Import Export Code (IEC)', 'Required to export goods from India.'],
+      ['bank', 'Bank account proof', 'Cancelled cheque or bank letter in the company’s name.'],
+      ['reg', 'Company registration', 'Certificate of incorporation, Udyam certificate or shop licence.'],
+    ];
+    const ONB_DOC = k => ONB_DOCS.find(d => d[0] === k);
+    const GST_STATES = { '07': 'Delhi', '08': 'Rajasthan', '09': 'Uttar Pradesh', '19': 'West Bengal', '24': 'Gujarat', '27': 'Maharashtra', '29': 'Karnataka', '32': 'Kerala', '33': 'Tamil Nadu', '36': 'Telangana' };
+    const FREE_MAIL = ['gmail.com', 'yahoo.com', 'yahoo.in', 'outlook.com', 'hotmail.com', 'rediffmail.com'];
+    const ONB_ST = { pending: ['warn', 'To review'], info: ['info', 'Waiting on supplier'], active: ['ok', 'Approved'], rejected: ['bad', 'Rejected'] };
+    const onbStatus = s => s.status || 'active';
+    function onbDocs(s) {
+      return s.docs ??= Object.fromEntries(ONB_DOCS.map(([k]) => [k, supActive(s) ? { f: `${k}-on-file.pdf`, st: 'verified' } : { f: '', st: 'missing' }]));
+    }
+    const onbVerified = s => ONB_DOCS.filter(([k]) => onbDocs(s)[k].st === 'verified').length;
+    function onbHist(s, text, who = ADMIN) { (s.hist ??= []).unshift({ at: now(), who, text }); }
+    function onbChecks(s) {
+      const gst = (s.gst || '').toUpperCase(), dom = (s.email || '').split('@')[1] || '';
+      const fmt = /^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(gst);
+      const gstState = GST_STATES[gst.slice(0, 2)];
+      const dup = S.suppliers.filter(x => x.id !== s.id && ((s.gst && x.gst === s.gst) || x.email === s.email));
+      return [
+        ['GST number format', fmt, fmt ? gst : 'Not a valid 15-character GST number'],
+        ['GST state matches address', gstState ? norm(gstState) === norm(s.state) : null, gstState ? `GST code ${gst.slice(0, 2)} is ${gstState}, address is ${s.state || '—'}` : 'State code not in the lookup, check by hand'],
+        ['Work email', !FREE_MAIL.includes(dom), FREE_MAIL.includes(dom) ? `${dom} is a personal mailbox` : dom],
+        ['Not already registered', !dup.length, dup.length ? `Same GST or email as ${dup.map(x => x.name).join(', ')}` : 'No other supplier uses this GST number or email'],
+      ];
+    }
+    const onbAge = s => Math.max(0, (now() - (s.appliedAt || s.since)) / DAY);
+
+    function AdmOnboarding(id) {
+      if (id && sup(id)) return AdmOnbDetail(sup(id));
+      const tab = S.ui.onbTab || 'pending';
+      const list = S.suppliers.filter(s => onbStatus(s) === tab).sort((a, b) => (b.appliedAt || b.since) - (a.appliedAt || a.since));
+      const count = k => S.suppliers.filter(s => onbStatus(s) === k).length;
+      const flow = ['Supplier applies from the shop', 'Admin checks documents', 'Approve, ask for more, or reject', 'Supplier signs in and uploads a price list'];
+      const rows = list.map(s => {
+        const st = onbStatus(s), age = onbAge(s), v = onbVerified(s), fails = onbChecks(s).filter(c => c[1] === false).length;
+        const when = st === 'active' ? `${s.approvedAt ? dtime(s.approvedAt) : dtime(s.since)}<br><span class="xs muted">${esc(s.approvedBy || ADMIN)}</span>`
+          : st === 'rejected' ? `${s.rejectedAt ? dtime(s.rejectedAt) : '—'}<br><span class="xs muted">${esc(s.reason || '')}</span>`
+            : `${dtime(s.appliedAt || s.since)}<br>${age > 2 ? `<span class="pill bad">${Math.floor(age)} days waiting</span>` : `<span class="xs muted">${age < 1 ? 'today' : Math.floor(age) + ' day' + (age >= 2 ? 's' : '')} ago</span>`}`;
+        return `<tr><td><a class="linkbtn" href="#/admin/onboarding/${s.id}"><b>${esc(s.name)}</b></a><br><span class="xs muted">${esc(s.contact)} · ${esc(s.email)}</span></td>
+          <td>${esc(s.city)}, ${esc(s.state)}</td><td class="small">${esc((s.cats || []).join(', ') || '—')}</td><td class="small">${when}</td>
+          <td><div class="onb-bar" title="${v} of ${ONB_DOCS.length} verified"><i style="width:${v / ONB_DOCS.length * 100}%"></i></div><span class="xs muted">${v} of ${ONB_DOCS.length} verified</span></td>
+          <td>${st === 'active' ? '<span class="xs muted">—</span>' : fails ? `<span class="pill warn">${fails} to check</span>` : '<span class="pill ok">All pass</span>'}</td>
+          <td class="n"><a class="btn ghost sm" href="#/admin/onboarding/${s.id}">${st === 'pending' || st === 'info' ? 'Review' : 'Open'}</a></td></tr>`;
+      }).join('');
+      const empty = { pending: 'No applications to review. New ones appear here as soon as a supplier applies from the shop.', info: 'No applications are waiting on a supplier.', active: 'No approved suppliers yet.', rejected: 'No rejected applications.' }[tab];
+      return PH('Supplier onboarding', 'Every new supplier applies from the shop. They cannot sign in to Supplier Studio until you verify their documents and approve them here.',
+        `<a class="btn ghost" href="#/admin/suppliers">${ic('users', 's')} All suppliers</a>`)
+        + `<ol class="onb-flow">${flow.map((x, i) => `<li><b>${i + 1}</b><span>${x}</span></li>`).join('')}</ol>`
+        + `<div class="ftabs">${['pending', 'info', 'active', 'rejected'].map(k => `<button type="button" data-act="onbTab" data-to="${k}" aria-pressed="${tab === k}">${ONB_ST[k][1]} · ${count(k)}</button>`).join('')}</div>`
+        + `<section class="card"><div class="tscroll">${list.length ? `<table class="tbl"><thead><tr><th>Company</th><th>Location</th><th>Sells</th><th>${tab === 'active' ? 'Approved' : tab === 'rejected' ? 'Rejected' : 'Applied'}</th><th>Documents</th><th>Checks</th><th></th></tr></thead><tbody>${rows}</tbody></table>` : `<p class="muted" style="padding:16px">${empty}</p>`}</div></section>`;
+    }
+    A.onbTab = d => { S.ui.onbTab = d.to; render(); };
+
+    function AdmOnbDetail(s) {
+      const st = onbStatus(s), open = st === 'pending' || st === 'info', docs = onbDocs(s), v = onbVerified(s), all = v === ONB_DOCS.length;
+      const DPILL = { verified: ['ok', 'Verified'], uploaded: ['info', 'To check'], problem: ['bad', 'Problem'], missing: ['warn', 'Not uploaded'] };
+      const details = card('Business', `<div class="supcard"><dl>
+        <dt>Company</dt><dd>${esc(s.name)}</dd><dt>Location</dt><dd>${esc(s.city)}, ${esc(s.state)}, India</dd>
+        <dt>Contact</dt><dd>${esc(s.contact)}${s.phone ? ` · ${esc(s.phone)}` : ''}</dd><dt>Email</dt><dd class="mono xs">${esc(s.email)}</dd>
+        <dt>GST number</dt><dd class="mono">${esc(s.gst || '—')}</dd><dt>Sells</dt><dd>${esc((s.cats || []).join(', ') || '—')}</dd>
+        <dt>Dispatch time</dt><dd>${s.handling} business days</dd><dt>Applied</dt><dd>${dtime(s.appliedAt || s.since)}</dd></dl></div>`);
+      const checks = card('Automatic checks', `<ul class="onb-checks">${onbChecks(s).map(([l, ok, d]) => `<li><span class="onb-ic ${ok === true ? 'ok' : ok === false ? 'bad' : 'warn'}">${ic(ok === true ? 'check' : ok === false ? 'x' : 'alert', 's')}</span><div><b>${l}</b><small>${esc(d)}</small></div></li>`).join('')}</ul><p class="xs muted">These only flag things to look at. The decision is yours.</p>`);
+      const docRows = ONB_DOCS.map(([k, name, hint]) => {
+        const d = docs[k], [pc, pl] = DPILL[d.st];
+        const acts = !open ? '' : d.st === 'verified' ? `<button type="button" class="linkbtn small" data-act="onbDoc" data-sup="${s.id}" data-doc="${k}" data-to="uploaded">Undo</button>`
+          : d.st === 'missing' ? '<span class="xs muted">Ask the supplier</span>'
+            : `<button type="button" class="btn ghost sm" data-act="onbView" data-sup="${s.id}" data-doc="${k}">${ic('eye', 's')} View</button><button type="button" class="btn ok sm" data-act="onbDoc" data-sup="${s.id}" data-doc="${k}" data-to="verified">${ic('check', 's')} Verify</button>${d.st !== 'problem' ? `<button type="button" class="btn ghost sm" data-act="onbFlag" data-sup="${s.id}" data-doc="${k}">Flag</button>` : ''}`;
+        return `<li><div class="onb-doc"><div><b>${name}</b><small>${hint}</small>${d.f ? `<span class="mono xs">${ic('file', 's')} ${esc(d.f)}</span>` : ''}${d.note ? `<small class="onb-note">${esc(d.note)}</small>` : ''}</div><span class="pill ${pc}">${pl}</span></div>${acts ? `<div class="row">${acts}</div>` : ''}</li>`;
+      }).join('');
+      const docsCard = card(`Documents · ${v} of ${ONB_DOCS.length} verified`, `<div class="onb-bar lg"><i style="width:${v / ONB_DOCS.length * 100}%"></i></div><ul class="onb-docs">${docRows}</ul>`);
+      const waiting = st === 'info' && s.infoReq ? `<div class="alert info">${ic('mail')}<div><b>Waiting on the supplier since ${dtime(s.infoReq.at)}</b><small>Asked for: ${s.infoReq.items.map(k => ONB_DOC(k)?.[1] || k).join(', ') || 'see message'}${s.infoReq.msg ? ` · “${esc(s.infoReq.msg)}”` : ''}</small></div></div>` : '';
+      const replied = s.reply && st === 'pending' ? `<div class="alert ok">${ic('mail')}<div><b>The supplier replied ${dtime(s.reply.at)}</b><small>“${esc(s.reply.text)}”</small></div></div>` : '';
+      const decision = open ? card('Decision', `${waiting}${replied}
+        <p class="small">${all ? 'All documents are verified. You can approve this supplier.' : `Verify all ${ONB_DOCS.length} documents before you approve. ${ONB_DOCS.length - v} left.`}</p>
+        <div class="stack"><button type="button" class="btn ok" data-act="onbApprove" data-sup="${s.id}" ${all ? '' : 'disabled'}>${ic('check', 's')} Approve and send sign-in link</button>
+        <button type="button" class="btn ghost" data-act="onbInfo" data-sup="${s.id}">${ic('mail', 's')} Request more information</button>
+        <button type="button" class="btn ghost" data-act="onbReject" data-sup="${s.id}">${ic('x', 's')} Reject application</button></div>
+        <hr class="onb-hr"><button type="button" class="demo-btn" data-act="goSupplier" data-sup="${s.id}">DEMO · see what the supplier sees</button>`, '', 'alert-card')
+        : st === 'active' ? card('Decision', `<div class="alert ok">${ic('check')}<div><b>Approved${s.approvedAt ? ' ' + dtime(s.approvedAt) : ''} by ${esc(s.approvedBy || ADMIN)}</b><small>They can sign in to Supplier Studio.</small></div></div><div class="row"><a class="btn ghost sm" href="#/admin/suppliers">Open in Suppliers</a><button type="button" class="btn ghost sm" data-act="goSupplier" data-sup="${s.id}">View as supplier</button></div>`)
+          : card('Decision', `<div class="alert warn">${ic('x')}<div><b>Rejected${s.rejectedAt ? ' ' + dtime(s.rejectedAt) : ''}</b><small>${esc(s.reason || 'No reason given')}${s.rejNote ? ` · ${esc(s.rejNote)}` : ''}</small></div></div><button type="button" class="btn ghost sm" data-act="onbReopen" data-sup="${s.id}">Reopen application</button>`);
+      const notes = card('Internal notes', `<form class="stack" data-form="onbNote"><input type="hidden" name="id" value="${s.id}"><textarea class="input" name="text" rows="2" placeholder="Only admins see these notes"></textarea><div><button class="btn ghost sm" type="submit">Add note</button></div></form>
+        ${(s.notes || []).length ? `<ul class="onb-log">${s.notes.map(n => `<li><b>${esc(n.who)}</b> <span class="xs muted">${dtime(n.at)}</span><p>${esc(n.text)}</p></li>`).join('')}</ul>` : '<p class="xs muted">No notes yet.</p>'}`);
+      const hist = card('History', (s.hist || []).length ? `<ul class="onb-log">${s.hist.map(h => `<li><b>${esc(h.who)}</b> <span class="xs muted">${dtime(h.at)}</span><p>${esc(h.text)}</p></li>`).join('')}</ul>` : '<p class="xs muted">Nothing recorded.</p>');
+      const [pc, pl] = ONB_ST[st];
+      return PH(esc(s.name), `${esc(s.city)}, ${esc(s.state)} · applied ${dtime(s.appliedAt || s.since)}`, `<span class="pill ${pc}">${pl}</span>`, `<a class="linkbtn small" href="#/admin/onboarding">← All applications</a>`)
+        + `<div class="cols"><div class="stack">${docsCard}${details}${notes}</div><div class="stack">${decision}${checks}${hist}</div></div>`;
+    }
+
+    A.onbDoc = d => {
+      const s = sup(d.sup), doc = onbDocs(s)[d.doc], name = ONB_DOC(d.doc)[1];
+      doc.st = d.to; if (d.to === 'verified') doc.note = '';
+      onbHist(s, d.to === 'verified' ? `Verified ${name}` : `Marked ${name} as not checked`);
+      log('audit', `Onboarding · ${s.name} · ${name} ${d.to}`);
+      closeModal(); render(); if (d.to === 'verified') toast(`${name} verified`);
+    };
+    A.onbView = d => {
+      const s = sup(d.sup), doc = onbDocs(s)[d.doc], [, name, hint] = ONB_DOC(d.doc);
+      modal(name, `<div class="onb-preview">${ic('file')}<b class="mono">${esc(doc.f)}</b><span class="xs muted">Uploaded ${doc.at ? dtime(doc.at) : 'with the application'}</span><span class="xs muted">Sample site: no real file is stored.</span></div>
+        <p class="small"><b>Check:</b> ${hint}</p>
+        <div class="supcard"><dl><dt>Company on application</dt><dd>${esc(s.name)}</dd><dt>GST number</dt><dd class="mono">${esc(s.gst || '—')}</dd><dt>State</dt><dd>${esc(s.state)}</dd></dl></div>`,
+        `<button type="button" class="btn ghost" data-act="onbFlag" data-sup="${s.id}" data-doc="${d.doc}">Flag a problem</button><button type="button" class="btn ok" data-act="onbDoc" data-sup="${s.id}" data-doc="${d.doc}" data-to="verified">${ic('check', 's')} Verify</button>`);
+    };
+    A.onbFlag = d => modal(`Flag ${ONB_DOC(d.doc)[1]}`, `<label class="field"><span>What is wrong?</span><select class="input" id="onb-flag"><option>The scan is unreadable</option><option>The name does not match the company</option><option>The document is expired or the wrong type</option><option>The account is in a personal name</option></select></label><label class="field"><span>Detail (optional)</span><input class="input" id="onb-flag-note" placeholder="Shown to the supplier if you ask them for a new copy"></label>`,
+      `<button type="button" class="btn ghost" data-act="closeModal">Cancel</button><button type="button" class="btn danger" data-act="onbFlagGo" data-sup="${d.sup}" data-doc="${d.doc}">Flag</button>`);
+    A.onbFlagGo = d => {
+      const s = sup(d.sup), doc = onbDocs(s)[d.doc], why = $('#onb-flag').value, extra = $('#onb-flag-note').value.trim();
+      doc.st = 'problem'; doc.note = why + (extra ? ` · ${extra}` : '');
+      onbHist(s, `Flagged ${ONB_DOC(d.doc)[1]}: ${doc.note}`);
+      closeModal(); render(); toast('Document flagged');
+    };
+    A.onbInfo = d => {
+      const s = sup(d.sup), docs = onbDocs(s);
+      modal('Request more information', `<p class="small">${esc(s.contact)} gets an email and sees your request when they sign in. The application moves to “Waiting on supplier”.</p>
+        <div class="field"><span>Documents to send again</span><div class="stack">${ONB_DOCS.map(([k, name]) => docs[k].st === 'verified' ? '' : `<label class="check"><input type="checkbox" class="onb-req" value="${k}" ${docs[k].st !== 'uploaded' ? 'checked' : ''}> ${name}${docs[k].note ? ` <span class="xs muted">(${esc(docs[k].note)})</span>` : ''}</label>`).join('') || '<span class="xs muted">All documents are verified.</span>'}</div></div>
+        <label class="field"><span>Message</span><textarea class="input" id="onb-msg" rows="3">Please send the documents listed so we can finish checking your account.</textarea></label>`,
+        `<button type="button" class="btn ghost" data-act="closeModal">Cancel</button><button type="button" class="btn" data-act="onbInfoGo" data-sup="${s.id}">Send request</button>`);
+    };
+    A.onbInfoGo = d => {
+      const s = sup(d.sup), items = [...document.querySelectorAll('.onb-req:checked')].map(x => x.value), msg = $('#onb-msg').value.trim();
+      if (!items.length && !msg) return toast('Tick a document or write a message');
+      s.status = 'info'; s.infoReq = { at: now(), items, msg }; s.reply = null;
+      const list = items.map(k => `• ${ONB_DOC(k)[1]}${onbDocs(s)[k].note ? ` (${onbDocs(s)[k].note})` : ''}`).join('\n');
+      mail(s.email, 'ARIYAI needs a little more information', `Hello ${s.contact.split(' ')[0]},\n\nThanks for applying. Before we can approve ${s.name}, we need:\n${list}${msg ? `\n\n${msg}` : ''}\n\nSign in to Supplier Studio to upload them and reply.`, { lang: 'en', from: OPS_FROM, cta: 'Sign in to Supplier Studio', act: 'supLogin' });
+      onbHist(s, `Asked for more information${items.length ? ': ' + items.map(k => ONB_DOC(k)[1]).join(', ') : ''}`);
+      log('audit', `Onboarding · information requested · ${s.name}`);
+      closeModal(); render(); toast('Request sent to the supplier');
+    };
+    A.onbApprove = d => {
+      const s = sup(d.sup);
+      if (onbVerified(s) < ONB_DOCS.length) return toast('Verify every document first');
+      s.status = 'active'; s.approvedAt = now(); s.approvedBy = ADMIN; s.infoReq = null;
+      mail(s.email, 'Your ARIYAI supplier account is approved', `Hello ${s.contact.split(' ')[0]},\n\nGood news: ${s.name} is approved. Sign in to Supplier Studio and upload your first price list.`, { lang: 'en', from: OPS_FROM, cta: 'Sign in to Supplier Studio', act: 'supLogin' });
+      onbHist(s, 'Approved. Sign-in link sent.');
+      log('audit', `Supplier approved · ${s.name} by ${ADMIN}`);
+      render(); toast(`${s.name} approved, sign-in link sent`);
+    };
+    A.onbReject = d => modal('Reject application', `<p class="small">${esc(sup(d.sup).name)} will be emailed the reason. They will not be able to sign in.</p><label class="field"><span>Reason</span><select class="input" id="onb-why"><option>GST number could not be verified</option><option>Documents did not match the business</option><option>Product range is not a fit for the shop</option><option>No reply to our request for information</option></select></label><label class="field"><span>Note to the supplier (optional)</span><input class="input" id="onb-why-note"></label>`,
+      `<button type="button" class="btn ghost" data-act="closeModal">Cancel</button><button type="button" class="btn danger" data-act="onbRejectGo" data-sup="${d.sup}">Reject</button>`);
+    A.onbRejectGo = d => {
+      const s = sup(d.sup), why = $('#onb-why').value, note = $('#onb-why-note').value.trim();
+      s.status = 'rejected'; s.reason = why; s.rejNote = note; s.rejectedAt = now(); s.infoReq = null;
+      mail(s.email, 'About your ARIYAI supplier application', `Hello ${s.contact.split(' ')[0]},\n\nWe could not approve ${s.name} at this time: ${why}.${note ? `\n\n${note}` : ''}\n\nReply to this email if you would like to talk it through.`, { lang: 'en', from: OPS_FROM });
+      onbHist(s, `Rejected: ${why}${note ? ` · ${note}` : ''}`);
+      log('audit', `Supplier rejected · ${s.name} · ${why}`);
+      closeModal(); render(); toast('Application rejected, supplier notified');
+    };
+    A.onbReopen = d => { const s = sup(d.sup); s.status = 'pending'; s.reason = ''; onbHist(s, 'Application reopened'); render(); toast('Application reopened'); };
+    FORMS.onbNote = f => {
+      const s = sup(f.id), text = (f.text || '').trim();
+      if (!s || !text) return;
+      (s.notes ??= []).unshift({ at: now(), who: ADMIN, text }); render(); toast('Note added');
+    };
+
+    /* supplier side: upload missing documents and answer a request */
+    function onbSupplierPanel(s) {
+      const docs = onbDocs(s), DP = { verified: ['ok', 'Verified'], uploaded: ['info', 'Received'], problem: ['bad', 'Send again'], missing: ['warn', 'Needed'] };
+      const req = s.status === 'info' && s.infoReq ? `<div class="alert info">${ic('mail')}<div><b>We need a little more from you</b><small>${s.infoReq.msg ? esc(s.infoReq.msg) : 'Please send the documents marked below.'}</small></div></div>` : '';
+      const rows = ONB_DOCS.map(([k, name, hint]) => {
+        const d = docs[k], [pc, pl] = DP[d.st], need = d.st === 'missing' || d.st === 'problem';
+        return `<li><div class="onb-doc"><div><b>${name}</b><small>${hint}</small>${d.f ? `<span class="mono xs">${esc(d.f)}</span>` : ''}${d.st === 'problem' && d.note ? `<small class="onb-note">${esc(d.note)}</small>` : ''}</div><span class="pill ${pc}">${pl}</span></div>
+          ${need ? `<div class="row"><label class="btn ghost sm">${ic('upload', 's')} Upload<input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" data-ch="onbUp" data-doc="${k}"></label><button type="button" class="demo-btn" data-act="onbDemoUp" data-doc="${k}">DEMO · sample file</button></div>` : ''}</li>`;
+      }).join('');
+      const reply = s.status === 'info' ? `<form class="stack" data-form="onbReply"><label class="field"><span>Reply to the ARIYAI team</span><textarea class="input" name="text" rows="2" placeholder="For example: new bank letter attached."></textarea></label><button class="btn" type="submit">Send for review</button></form>` : '';
+      return `${req}<div class="onb-sup"><b class="small">Your documents</b><ul class="onb-docs">${rows}</ul>${reply}</div>`;
+    }
+    const onbSupUpload = (k, file) => {
+      const s = supUser().sup, d = onbDocs(s)[k];
+      Object.assign(d, { f: file, st: 'uploaded', at: now(), note: '' });
+      onbHist(s, `Uploaded ${ONB_DOC(k)[1]}`, s.contact);
+      render(); toast('Document uploaded');
+    };
+    CH.onbUp = el => { const f = el.files?.[0]; if (f) onbSupUpload(el.dataset.doc, f.name); };
+    A.onbDemoUp = d => onbSupUpload(d.doc, `${d.doc}-${norm(supUser().sup.name).replace(/[^a-z]+/g, '-').slice(0, 20)}.pdf`);
+    FORMS.onbReply = f => {
+      const s = supUser().sup, text = (f.text || '').trim() || 'Documents sent.';
+      s.status = 'pending'; s.reply = { at: now(), text };
+      onbHist(s, `Replied: ${text}`, s.contact);
+      mail(DEMO.admEmail, `${s.name} replied to your request`, `${s.contact} replied: “${text}”\n\nReview it under Supplier onboarding in the back office.`, { lang: 'en', from: OPS_FROM });
+      render(); toast('Sent. The team will review it.');
+    };
+
+    /* demo applications so the onboarding page has something to review */
+    function onbSeed(T) {
+      const D = n => T + n * DAY, doc = (f, st, note = '') => ({ f, st, note, at: f ? T : 0 });
+      for (const s of S.suppliers) { s.approvedAt ??= s.since; s.approvedBy ??= ADMIN; }
+      const add = o => S.suppliers.push({ users: [{ name: o.contact, email: o.email, tfa: false }], pickup: '', since: o.appliedAt, notes: [], ...o });
+      add({ id: 'mys', name: 'Mysore Silk & Sandal House', city: 'Mysuru', state: 'Karnataka', handling: 4, contact: 'Kavya Rao', email: 'kavya@mysoresilkhouse.example', phone: '+91 98450 22113', gst: '29AAKFM4821K1Z3', cats: ['Indian fashion', 'Puja & spiritual'], appliedAt: D(-1.2), status: 'pending',
+        docs: { gst: doc('GST-certificate-29AAKFM4821K1Z3.pdf', 'verified'), pan: doc('PAN-AAKFM4821K.pdf', 'verified'), iec: doc('IEC-certificate.pdf', 'uploaded'), bank: doc('cancelled-cheque-canara.jpg', 'uploaded'), reg: doc('Udyam-registration.pdf', 'uploaded') },
+        hist: [{ at: D(-0.3), who: ADMIN, text: 'Verified PAN card of the business' }, { at: D(-0.3), who: ADMIN, text: 'Verified GST registration certificate' }, { at: D(-1.2), who: 'Kavya Rao', text: 'Applied from the shop' }] });
+      add({ id: 'kut', name: 'Kutch Mirror Embroidery Collective', city: 'Bhuj', state: 'Gujarat', handling: 6, contact: 'Hetal Patel', email: 'hetal.kutchcraft@gmail.com', phone: '+91 99250 47110', gst: '24AABCK7735Q1Z9', cats: ['Home & handicrafts', 'Indian fashion'], appliedAt: D(-3.4), status: 'pending',
+        docs: { gst: doc('gst.pdf', 'uploaded'), pan: doc('pan-card-scan.jpg', 'uploaded'), iec: doc('', 'missing'), bank: doc('bank-letter.pdf', 'uploaded'), reg: doc('', 'missing') },
+        hist: [{ at: D(-3.4), who: 'Hetal Patel', text: 'Applied from the shop' }] });
+      add({ id: 'drj', name: 'Darjeeling Leaf Traders', city: 'Siliguri', state: 'West Bengal', handling: 3, contact: 'Sonam Lepcha', email: 'sonam@darjeelingleaf.example', phone: '+91 94340 81926', gst: '19AAFCD5521M1Z2', cats: ['Spices & tea'], appliedAt: D(-6), status: 'info',
+        docs: { gst: doc('GST-19AAFCD5521M1Z2.pdf', 'verified'), pan: doc('PAN.pdf', 'verified'), iec: doc('', 'missing'), bank: doc('passbook-page.jpg', 'problem', 'The account is in a personal name'), reg: doc('incorporation-certificate.pdf', 'verified') },
+        infoReq: { at: D(-2), items: ['iec', 'bank'], msg: 'The bank proof is in a personal name. Please send proof for the company account, and your IEC.' },
+        notes: [{ at: D(-2), who: ADMIN, text: 'Good tea range, worth chasing. Remind them on Friday if no reply.' }],
+        hist: [{ at: D(-2), who: ADMIN, text: 'Asked for more information: Import Export Code (IEC), Bank account proof' }, { at: D(-2.1), who: ADMIN, text: 'Flagged Bank account proof: The account is in a personal name' }, { at: D(-5), who: 'Sophie Laurent', text: 'Verified GST registration certificate' }, { at: D(-6), who: 'Sonam Lepcha', text: 'Applied from the shop' }] });
+      add({ id: 'qkd', name: 'QuickDeal Mobile Accessories', city: 'New Delhi', state: 'Delhi', handling: 2, contact: 'Rohit Arora', email: 'sales@quickdeal-mobile.example', gst: '07AAACQ1234R1Z0', cats: ['Phone accessories'], appliedAt: D(-12), status: 'rejected', reason: 'Product range is not a fit for the shop', rejectedAt: D(-10),
+        docs: { gst: doc('gst.pdf', 'verified'), pan: doc('pan.pdf', 'uploaded'), iec: doc('', 'missing'), bank: doc('', 'missing'), reg: doc('', 'missing') },
+        hist: [{ at: D(-10), who: ADMIN, text: 'Rejected: Product range is not a fit for the shop' }, { at: D(-12), who: 'Rohit Arora', text: 'Applied from the shop' }] });
+    }
 
     /* reports */
     function AdmReports() {
@@ -9953,7 +10193,7 @@
       for (const l of lines) { const x = byP[l.pid] ??= { pid: l.pid, units: 0, ht: 0, cost: 0, landed: 0 }; x.units += l.qty; x.ht += l.ht * l.qty; x.cost += l.cost / l.fx * l.qty; x.landed += l.landed * l.qty; }
       const rowsP = Object.values(byP).sort((a, b) => b.ht - a.ht);
       const maxM = Math.max(...rowsP.map(x => (x.ht - x.landed) / x.ht), .01);
-      const bySup = S.suppliers.map(s => { const ls = lines.filter(l => l.sup === s.id); return { s, units: sum(ls, l => l.qty), ht: sum(ls, l => l.ht * l.qty), costInr: sum(ls, l => l.cost * l.qty), landed: sum(ls, l => l.landed * l.qty) }; }).filter(x => x.units);
+      const bySup = S.suppliers.filter(supActive).map(s => { const ls = lines.filter(l => l.sup === s.id); return { s, units: sum(ls, l => l.qty), ht: sum(ls, l => l.ht * l.qty), costInr: sum(ls, l => l.cost * l.qty), landed: sum(ls, l => l.landed * l.qty) }; }).filter(x => x.units);
       const open = S.suppliers.map(s => ({ s, p: settlements(s.id).find(p => p.status === 'open') })).filter(x => x.p);
       return PH('Reports', 'Last 30 days. Margins use the supplier cost and landed cost snapshotted on each order line.')
         + `<div class="kpis">${kpi('Revenue excl. VAT', en(sum(lines, l => l.ht * l.qty)))}${kpi('Supplier cost', en(sum(rowsP, x => x.cost)), 'INR converted at each locked rate')}${kpi('Gross margin (HT vs supplier cost)', pct(1 - sum(rowsP, x => x.cost) / Math.max(1, sum(lines, l => l.ht * l.qty))))}${kpi('Margin after landed cost', pct(st.margin), 'After shipping, duty, packaging, fees')}</div>`
@@ -9973,7 +10213,7 @@
     function AdmSettings() {
       const m = S.settings.mode, M = MODES[m];
       const effects = {
-        DIRECT: ['One parcel per seller', 'Delivery 2 + 10–16 + 2 business days, plus island days', 'TVA and customs duties priced in'],
+        DIRECT: ['One parcel per supplier', 'Delivery 2 + 10–16 + 2 business days, plus island days', 'TVA and customs duties priced in'],
         INDIA_HUB: ['One parcel per order, from Chennai', 'Adds 2 days of consolidation, cheaper transport', 'TVA and customs duties priced in'],
         EU_WAREHOUSE: ['One parcel per order, from Papeete', 'Delivery in 1–3 business days on Tahiti', 'Local sale: TVA only, customs already cleared'],
       };
@@ -10033,7 +10273,7 @@
       hNote: 'Excludes weekends and public holidays in India and French Polynesia.',
       iossNote: 'TVA and customs duties are paid now: nothing to pay on delivery.', iossOver: 'High-value parcel: customs clearance may take one extra day.', euNote: 'Ships from Papeete: no customs formalities.',
       sellS: 'Offer your products to customers in French Polynesia.', delivTo: 'Delivering to', ckAnS: 'Anonymised visit statistics.', hosted: 'Payments and data secured',
-      footBlurb: 'The marketplace for verified Indian artisans and sellers: sarees, jewellery, handicrafts, spices, Ayurveda and more, delivered across French Polynesia.', searchPh: 'Saree, jewellery, spices, diya…',
+      footBlurb: 'The marketplace for verified Indian artisans and suppliers: sarees, jewellery, handicrafts, spices, Ayurveda and more, delivered across French Polynesia.', searchPh: 'Saree, jewellery, spices, diya…',
       tr1s: 'Visa, Mastercard, CB, bank transfer', promo1: ['Free delivery', 'On standard delivery from 12,000 XPF (island surcharge extra)'],
       hero: [['Indian fashion', 'Handwoven sarees and festive wear', 'From Varanasi to Lucknow: Banarasi silks, sherwanis and embroidery, delivered to the islands.', 'Shop Indian fashion'], ['Jewellery', 'Kundan, pearls and silver from master artisans', 'Bridal sets, jhumkas and temple necklaces from Hyderabad at direct-from-artisan prices.', 'Shop jewellery'], ['Home & handicrafts', 'Brass, blue pottery and Jaipur textiles', 'Lamps, diyas, block-print linen and handmade decor from our verified artisans.', 'Shop home']],
       secure: 'Secure payment. ARIYAI never stores your card or account details.', offPct: n => `-${n}%`,
@@ -10150,7 +10390,7 @@
     };
 
     /* =========================================================================
-       PRODUCT IMAGERY. Seller photos (p.photos[0]) are shown when present.
+       PRODUCT IMAGERY. Supplier photos (p.photos[0]) are shown when present.
        Otherwise a studio-style illustration of the product type is drawn in the
        chosen colour, so every tile looks finished before real photography exists.
        ========================================================================= */
@@ -10356,7 +10596,7 @@ function saleBanner() {
   const cd = (v, u) => `<span class="cdb"><b>${String(v).padStart(2, '0')}</b><small>${u}</small></span>`;
   return `<section class="wrap sec"><div class="sale">
     <div class="sale-h">
-      <div class="sale-t"><span class="sale-k">${ic('sparkle', 's')} ${tr('Vente en cours', 'Sale on now')}</span><h2>${esc(promoName(x))}</h2><p>${tr('Prix directs vendeurs, droits de douane inclus, livrés dans toutes les îles.', 'Direct-from-seller prices, duties included, delivered to every island.')}</p></div>
+      <div class="sale-t"><span class="sale-k">${ic('sparkle', 's')} ${tr('Vente en cours', 'Sale on now')}</span><h2>${esc(promoName(x))}</h2><p>${tr('Prix directs vendeurs, droits de douane inclus, livrés dans toutes les îles.', 'Direct-from-supplier prices, duties included, delivered to every island.')}</p></div>
       <div class="sale-pct"><b>-${x.pct}%</b><small>${tr('jusqu’au', 'until')} ${dfmt(x.to, l, { day: 'numeric', month: 'long' })}</small></div>
       <div class="sale-cd" aria-label="${tr('Temps restant', 'Time left')}">${cd(d, tr('jours', 'days'))}${cd(h, tr('heures', 'hrs'))}${cd(m, 'min')}</div>
       <a class="btn sale-b" href="${target}">${tr('Voir la vente', 'Shop the sale')} →</a>
@@ -10372,7 +10612,7 @@ const AI_Q = [
 ];
 const AI_TILES = [
   ['search', ['Recherche par photo', 'Visual search'], ['Photographiez une tenue ou un bijou : l’IA retrouve les articles les plus proches du catalogue.', 'Snap an outfit or a jewel and AI finds the closest items in the catalogue.']],
-  ['globe', ['Fiches traduites FR / EN', 'Auto-translated listings'], ['Les vendeurs saisissent en anglais ; titres, descriptions et avis sont traduits et relus avant publication.', 'Sellers write in English; titles, descriptions and reviews are translated and reviewed before publishing.']],
+  ['globe', ['Fiches traduites FR / EN', 'Auto-translated listings'], ['Les vendeurs saisissent en anglais ; titres, descriptions et avis sont traduits et relus avant publication.', 'Suppliers write in English; titles, descriptions and reviews are translated and reviewed before publishing.']],
   ['users', ['Conseils personnalisés', 'Personal picks'], ['Des sélections selon votre île, vos fêtes et vos achats passés, sans partager vos données.', 'Picks based on your island, festivals and past orders, without sharing your data.']],
   ['ruler', ['Taille et coupe', 'Size & fit guidance'], ['Une recommandation de taille pour saris, sherwanis et bijoux à partir de vos mesures.', 'A size recommendation for sarees, sherwanis and jewellery from your measurements.']],
 ];
@@ -10436,9 +10676,9 @@ const FEAT = [
     ['p2', 'Promotions co-financées avec la plateforme', 'Co-funded promotions with the platform'],
     ['ai', 'Fiches produit générées depuis une photo', 'Product listings generated from a photo'],
   ] },
-  { id: 'admin', c: '#6B1E7A', t: ['Administrateur', 'Admin'], sub: ['Piloter marges, catalogue, vendeurs et promotions en un seul endroit.', 'Run margins, catalogue, sellers and promotions in one place.'], items: [
+  { id: 'admin', c: '#6B1E7A', t: ['Administrateur', 'Admin'], sub: ['Piloter marges, catalogue, vendeurs et promotions en un seul endroit.', 'Run margins, catalogue, suppliers and promotions in one place.'], items: [
     ['live', 'Moteur de prix : change, droits, TVA, marge par catégorie', 'Pricing engine: FX, duties, VAT, margin by category'],
-    ['live', 'Validation des devis, catégories et fiches vendeur', 'Quote, category and seller approvals'],
+    ['live', 'Validation des devis, catégories et fiches vendeur', 'Quote, category and supplier approvals'],
     ['live', 'Promotions : créer, modifier, suivre les marges', 'Promotions: create, edit, track margins'],
     ['live', 'Sourcing fournisseurs et RFQ, comparaison et attribution', 'Supplier sourcing and RFQ, compare and award'],
     ['live', 'Tour de contrôle des stocks : risque de rupture et surstock', 'Inventory control tower: stock-out and overstock risk'],
@@ -10772,7 +11012,7 @@ A.fpick = d => { S.ui.fp = d.to; render(); };
     }
 
     /* quotations */
-    const thread = q => `<div class="qthread">${q.thread.map(m => `<div class="qmsg ${m.who}"><b>${m.who === 'admin' ? 'Platform' : 'Seller'}</b> <span class="xs muted">${dtime(m.at)}</span>${m.rate ? ` <span class="pill">${inr(m.rate)}</span>` : ''}<p>${esc(m.text)}</p></div>`).join('')}</div>`;
+    const thread = q => `<div class="qthread">${q.thread.map(m => `<div class="qmsg ${m.who}"><b>${m.who === 'admin' ? 'Platform' : 'Supplier'}</b> <span class="xs muted">${dtime(m.at)}</span>${m.rate ? ` <span class="pill">${inr(m.rate)}</span>` : ''}<p>${esc(m.text)}</p></div>`).join('')}</div>`;
     function SupQuotes(sid) {
       const qs = S.quotes.filter(q => q.sup === sid).sort((a, b) => b.at - a.at);
       return PH('Quotes', 'Submit a product for a price quote, reply to the platform’s counter-offer, and follow its decision.', `<a class="btn sm" href="#/supplier/new">${ic('plus', 's')} Add product</a>`)
@@ -10861,7 +11101,7 @@ A.fpick = d => { S.ui.fp = d.to; render(); };
       const imp = me_.imp ? `<div class="alert warn">${ic('alert')}<div><b>Viewing as ${esc(s.name)}</b><small>You are signed in as an admin. Everything below is what this supplier sees.</small></div><button type="button" class="btn sm" data-act="impExit">Back to admin</button></div>` : '';
       const out = me_.imp ? '' : `<button type="button" class="linkbtn small" data-act="supOut">Sign out</button>`;
       return BO({
-        area: 'Seller Studio', org: s.name, meta: `${esc(who)} · ${ic('lock', 's')} 2FA on`, nav, base: 'supplier', cur: view === 'new' ? 'products' : (view || ''), body: imp + body, out,
+        area: 'Supplier Studio', org: s.name, meta: `${esc(who)} · ${ic('lock', 's')} 2FA on`, nav, base: 'supplier', cur: view === 'new' ? 'products' : (view || ''), body: imp + body, out,
         note: `<span class="ptag">Tenant scoping</span><span>This account only sees ${esc(s.name)}’s own orders, products and money.</span>`
       });
     }
@@ -10884,7 +11124,7 @@ A.fpick = d => { S.ui.fp = d.to; render(); };
         qs.length && `<div class="alert warn">${ic('coins')}<div><b>${qs.length} supplier quote${qs.length > 1 ? 's' : ''} waiting for a decision</b><small>${qs.map(q => `${esc(prod(q.pid).en.title)} (${esc(sup(q.sup).name)})`).join(' · ')}</small></div><a class="btn sm" href="#/admin/quotes">Review</a></div>`,
         low.length && `<div class="alert bad">${ic('box')}<div><b>${low.length} products low or out of stock</b><small>${low.slice(0, 4).map(p => `${esc(p.en.title)} (${p.stock})`).join(' · ')}</small></div><a class="btn sm" href="#/admin/inventory">Inventory</a></div>`,
         cr.length && `<div class="alert info">${ic('grid')}<div><b>${cr.length} category proposal${cr.length > 1 ? 's' : ''}</b><small>${cr.map(r => esc(r.en)).join(' · ')}</small></div><a class="btn sm ghost" href="#/admin/markups">Map to taxonomy</a></div>`,
-        weak.length && `<div class="alert warn">${ic('clock')}<div><b>${weak.length} seller${weak.length > 1 ? 's' : ''} below a score of 70</b><small>${weak.map(x => `${esc(x.s.name)} (${x.score})`).join(' · ')}</small></div><a class="btn sm ghost" href="#/admin/performance">Performance</a></div>`,
+        weak.length && `<div class="alert warn">${ic('clock')}<div><b>${weak.length} supplier${weak.length > 1 ? 's' : ''} below a score of 70</b><small>${weak.map(x => `${esc(x.s.name)} (${x.score})`).join(' · ')}</small></div><a class="btn sm ghost" href="#/admin/performance">Performance</a></div>`,
         (pr.length || soon) && `<div class="alert ok">${ic('sparkle')}<div><b>${pr.length} promotion${pr.length === 1 ? '' : 's'} live${soon ? `, next: ${esc(soon.en)} on ${dshort(soon.from)}` : ''}</b><small>${pr.map(x => `${esc(x.en)} (${x.pct}%)`).join(' · ')}</small></div><a class="btn sm ghost" href="#/admin/promos">Promotions</a></div>`,
       ].filter(Boolean).join('');
     }
@@ -10895,8 +11135,8 @@ A.fpick = d => { S.ui.fp = d.to; render(); };
       const sets = { open: q => ['submitted', 'agreed'].includes(q.status), wait: q => q.status === 'countered', done: q => ['approved', 'rejected'].includes(q.status) };
       const list = S.quotes.filter(sets[tab]).sort((a, b) => b.at - a.at), c = k => S.quotes.filter(sets[k]).length;
       return PH('Supplier quotes', 'Every product request with the supplier’s rate, the platform markup and the suggested selling price in XPF.')
-        + `<div class="ftabs">${[['open', 'To decide'], ['wait', 'Waiting for seller'], ['done', 'Closed']].map(([k, l]) => `<button type="button" data-act="qTab" data-to="${k}" aria-pressed="${tab === k}">${l} · ${c(k)}</button>`).join('')}</div>`
-        + `<div class="card"><div class="tscroll"><table class="tbl"><thead><tr><th>Quote</th><th>Seller</th><th>Product</th><th class="n">Seller rate</th><th class="n">MOQ</th><th class="n">Landed cost</th><th class="n">Markup</th><th class="n">Suggested price</th><th class="n">Margin</th><th>Status</th></tr></thead><tbody>${list.map(q => { const p = prod(q.pid), cc = quoteCalc(q); return `<tr class="click" data-act="go" data-to="admin/quote/${q.id}"><td class="mono"><a href="#/admin/quote/${q.id}">${q.id}</a><span class="t2">${dshort(q.at)}</span></td><td>${esc(sup(q.sup).name)}</td><td>${esc(p.en.title)}<span class="t2">${esc(catLabel(p.cat))}</span></td><td class="n">${inr(q.rate)}${q.counter ? `<span class="t2">counter ${inr(q.counter)}</span>` : ''}</td><td class="n">${q.moq}</td><td class="n">${XPF(cc.landed)}</td><td class="n">${mkOf(p.cat)}%</td><td class="n b">${XPF(cc.ttc)}</td><td class="n">${pct(cc.margin, 'en', 0)}</td><td>${stPill(q.status, QST)}</td></tr>`; }).join('') || '<tr><td colspan="10" class="muted">Nothing here.</td></tr>'}</tbody></table></div></div>`;
+        + `<div class="ftabs">${[['open', 'To decide'], ['wait', 'Waiting for supplier'], ['done', 'Closed']].map(([k, l]) => `<button type="button" data-act="qTab" data-to="${k}" aria-pressed="${tab === k}">${l} · ${c(k)}</button>`).join('')}</div>`
+        + `<div class="card"><div class="tscroll"><table class="tbl"><thead><tr><th>Quote</th><th>Supplier</th><th>Product</th><th class="n">Supplier rate</th><th class="n">MOQ</th><th class="n">Landed cost</th><th class="n">Markup</th><th class="n">Suggested price</th><th class="n">Margin</th><th>Status</th></tr></thead><tbody>${list.map(q => { const p = prod(q.pid), cc = quoteCalc(q); return `<tr class="click" data-act="go" data-to="admin/quote/${q.id}"><td class="mono"><a href="#/admin/quote/${q.id}">${q.id}</a><span class="t2">${dshort(q.at)}</span></td><td>${esc(sup(q.sup).name)}</td><td>${esc(p.en.title)}<span class="t2">${esc(catLabel(p.cat))}</span></td><td class="n">${inr(q.rate)}${q.counter ? `<span class="t2">counter ${inr(q.counter)}</span>` : ''}</td><td class="n">${q.moq}</td><td class="n">${XPF(cc.landed)}</td><td class="n">${mkOf(p.cat)}%</td><td class="n b">${XPF(cc.ttc)}</td><td class="n">${pct(cc.margin, 'en', 0)}</td><td>${stPill(q.status, QST)}</td></tr>`; }).join('') || '<tr><td colspan="10" class="muted">Nothing here.</td></tr>'}</tbody></table></div></div>`;
     }
     A.qTab = d => { S.ui.qTab = d.to; render(); };
     function AdmQuote(id) {
@@ -10904,13 +11144,13 @@ A.fpick = d => { S.ui.fp = d.to; render(); };
       const p = prod(q.pid), s = sup(q.sup), cc = quoteCalc(q), R = S.rules, closed = ['approved', 'rejected'].includes(q.status), cm = mkOf(p.cat);
       const peers = liveProducts().filter(x => topOf(x.cat) === topOf(p.cat)), avg = peers.length ? sum(peers, x => x.pv.ttc) / peers.length : 0;
       const vatAmt = cc.ttc - cc.ht, step = (l, v, cls = '') => `<tr class="${cls}"><td>${l}</td><td class="n">${v}</td></tr>`;
-      const calc = `<table class="tbl"><tbody>${step('Seller rate', inr(q.rate))}${step(`Converted at 1 € = ${fxE(S.fx.rate)} ₹ with ${R.fxBuffer}% buffer`, XPF(cc.costEur))}${step(`Customs duty and local tax (${cc.dutyRate}%, sample)`, XPF(cc.duty))}${step('Shipping allocation to Papeete', XPF(R.ship))}${step('Packaging', XPF(R.pack))}${step('Payment fee allocation', XPF(R.payFee))}${step('Landed cost', XPF(cc.landed), 'b')}${step(`Platform markup (${cm}% of price, ${topOf(p.cat) in (R.catMargin || {}) ? 'category rule' : 'default'})`, XPF(cc.ht - cc.landed))}${step('Price excl. TVA', XPF(cc.ht))}${step(`TVA ${R.vat}% (sample rate)`, XPF(vatAmt))}${step('Suggested selling price', XPF(cc.ttc), 'b')}</tbody></table>`;
+      const calc = `<table class="tbl"><tbody>${step('Supplier rate', inr(q.rate))}${step(`Converted at 1 € = ${fxE(S.fx.rate)} ₹ with ${R.fxBuffer}% buffer`, XPF(cc.costEur))}${step(`Customs duty and local tax (${cc.dutyRate}%, sample)`, XPF(cc.duty))}${step('Shipping allocation to Papeete', XPF(R.ship))}${step('Packaging', XPF(R.pack))}${step('Payment fee allocation', XPF(R.payFee))}${step('Landed cost', XPF(cc.landed), 'b')}${step(`Platform markup (${cm}% of price, ${topOf(p.cat) in (R.catMargin || {}) ? 'category rule' : 'default'})`, XPF(cc.ht - cc.landed))}${step('Price excl. TVA', XPF(cc.ht))}${step(`TVA ${R.vat}% (sample rate)`, XPF(vatAmt))}${step('Suggested selling price', XPF(cc.ttc), 'b')}</tbody></table>`;
       const photos = p.photos?.length ? `<div class="photos">${p.photos.map(u => `<div class="ph-item"><img src="${u}" alt="${esc(p.en.title)}"></div>`).join('')}</div>` : '<p class="muted small">No photos.</p>';
       const actions = closed ? '' : `<div class="stack">
         <label class="field"><span>Selling price to publish (XPF, incl. TVA)</span><span class="unit"><input class="input" id="qp-${q.id}" type="number" min="1" value="${Math.round(cc.ttc / 100)}" data-in="qLive" data-id="${q.id}"><i>XPF</i></span></label><p class="hint" id="qlive-${q.id}">${liveMargin(q, cc.ttc)}</p>
         <div class="row"><button type="button" class="btn" data-act="qApprove" data-id="${q.id}">${q.status === 'agreed' ? 'Publish at this price' : 'Approve and publish'}</button></div>
         <hr style="border:0;border-top:1px solid var(--line)"><b>Negotiate</b>
-        <div class="g2"><label class="field"><span>Counter rate (INR)</span><input class="input" id="qc-${q.id}" type="number" min="1" placeholder="${Math.round(q.rate * .9 / 100)}"></label><label class="field"><span>Message to seller</span><input class="input" id="qm-${q.id}" placeholder="Target price at your MOQ"></label></div>
+        <div class="g2"><label class="field"><span>Counter rate (INR)</span><input class="input" id="qc-${q.id}" type="number" min="1" placeholder="${Math.round(q.rate * .9 / 100)}"></label><label class="field"><span>Message to supplier</span><input class="input" id="qm-${q.id}" placeholder="Target price at your MOQ"></label></div>
         <div class="row"><button type="button" class="btn ghost" data-act="qCounterA" data-id="${q.id}" ${q.status === 'countered' ? 'disabled' : ''}>Send counter-offer</button><button type="button" class="btn ghost danger" data-act="qReject" data-id="${q.id}">Reject</button></div></div>`;
       return PH(`Quote ${q.id}`, `${esc(s.name)} · ${esc(p.en.title)}`, stPill(q.status, QST), backLink('admin/quotes', 'Quotes'))
         + `<div class="cols">${card('Price build-up', calc)}<div class="stack">${card('Product', `<p><b>${esc(p.en.title)}</b> <span class="mono xs">${p.id}</span></p><p class="small">${esc(p.en.desc)}</p><p class="small muted">${esc(catLabel(p.cat))} · HS ${esc(p.hs || '—')} · ${p.weight} g · MOQ ${q.moq} · stock ${q.stock} · lead ${q.lead} d${q.tier ? ` · bulk ${q.tier.q}+ at ${inr(q.tier.rate)}` : ''}</p>${photos}${avg ? `<p class="small">Similar live products average <b>${XPF(avg)}</b>. The suggested price is ${cc.ttc >= avg ? 'above' : 'below'} that by ${Math.abs(Math.round((cc.ttc / avg - 1) * 100))}%.</p>` : ''}`)}${card('Negotiation', thread(q) + actions)}</div></div>`;
@@ -10933,7 +11173,7 @@ A.fpick = d => { S.ui.fp = d.to; render(); };
     A.qCounterA = d => {
       const q = Q(d.id), v = inrIn($('#qc-' + q.id)?.value || ''); if (!(v > 0)) return toast('Enter a counter rate in INR');
       q.counter = v; q.status = 'countered'; q.thread.push({ who: 'admin', at: now(), text: $('#qm-' + q.id)?.value || 'Please review our counter-offer.', rate: v });
-      log('audit', `Quote ${q.id} counter-offer ${v} paise by ${ADMIN}`); mail(sup(q.sup).email, `Counter-offer on ${q.id}`, `The platform proposes ${inr(v)} per unit for ${prod(q.pid).en.title}. Please reply in Seller Studio.`, { lang: 'en', from: OPS_FROM });
+      log('audit', `Quote ${q.id} counter-offer ${v} paise by ${ADMIN}`); mail(sup(q.sup).email, `Counter-offer on ${q.id}`, `The platform proposes ${inr(v)} per unit for ${prod(q.pid).en.title}. Please reply in Supplier Studio.`, { lang: 'en', from: OPS_FROM });
       render(); toast('Counter-offer sent');
     };
     A.qReject = d => { const q = Q(d.id); q.status = 'rejected'; prod(q.pid).status = 'rejected'; q.thread.push({ who: 'admin', at: now(), text: $('#qm-' + q.id)?.value || 'Not a fit for the catalogue at this time.' }); log('audit', `Quote ${q.id} rejected by ${ADMIN}`); render(); toast('Quote rejected'); };
@@ -10971,7 +11211,7 @@ A.fpick = d => { S.ui.fp = d.to; render(); };
     function AdmPromos() {
       const d = S.ui.pr ||= prDef(), err = S.ui.prErr, list = [...S.promos].sort((a, b) => b.from - a.from);
       const x = { pct: +d.pct || 0, scope: d.scope, target: d.target }, imp = S.ui.prCheck ? prImpact(x) : null;
-      const tg = d.scope === 'cat' ? `<select class="input" name="target" data-ch="prSel">${CATS.map(c => `<option value="${c.id}" ${d.target === c.id ? 'selected' : ''}>${c.parent ? '— ' : ''}${esc(c.en)}</option>`).join('')}</select>` : d.scope === 'sup' ? `<select class="input" name="target" data-ch="prSel">${S.suppliers.map(s => `<option value="${s.id}" ${d.target === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>` : d.scope === 'sku' ? `<input class="input" name="target" value="${esc(d.target)}" data-in="pr" placeholder="HJ-KND-101, BW-SAR-702">` : '<input class="input" disabled value="Everything">';
+      const tg = d.scope === 'cat' ? `<select class="input" name="target" data-ch="prSel">${CATS.map(c => `<option value="${c.id}" ${d.target === c.id ? 'selected' : ''}>${c.parent ? '— ' : ''}${esc(c.en)}</option>`).join('')}</select>` : d.scope === 'sup' ? `<select class="input" name="target" data-ch="prSel">${S.suppliers.filter(supActive).map(s => `<option value="${s.id}" ${d.target === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>` : d.scope === 'sku' ? `<input class="input" name="target" value="${esc(d.target)}" data-in="pr" placeholder="HJ-KND-101, BW-SAR-702">` : '<input class="input" disabled value="Everything">';
       const editing = S.ui.prEdit, formOpen = S.ui.prForm;
       const head = PH('Promotions', 'Festive and seasonal sales between dates. Prices switch on and off automatically. Times follow Tahiti (UTC-10).', formOpen ? `<button type="button" class="btn ghost" data-act="prBack">${ic('back', 's')} Back to promotions</button>` : `<button type="button" class="btn" data-act="prNew">${ic('plus', 's')} Add promotion</button>`);
       return head
@@ -10979,7 +11219,7 @@ A.fpick = d => { S.ui.fp = d.to; render(); };
         + `<div class="stack">${formOpen ? '' : card('Promotions', `<div class="tscroll"><table class="tbl"><thead><tr><th>Promotion</th><th class="n">Off</th><th>Applies to</th><th>Where</th><th>Dates</th><th>Funding</th><th>Status</th><th class="n">Units / revenue</th><th></th></tr></thead><tbody>${list.map(p => { const st = promoState(p), pf = prPerf(p), sc = p.scope === 'all' ? 'Everything' : p.scope === 'cat' ? cat(p.target)?.en : p.scope === 'sup' ? sup(p.target)?.name : p.target; return `<tr><td><b>${esc(p.en)}</b><span class="t2">${esc(p.fr)}</span></td><td class="n">${p.pct}%</td><td>${esc(sc || '')}</td><td>${isIsl(p.isl)}</td><td class="nw">${dshort(p.from)} to ${dshort(p.to)}</td><td>${p.funded === 'supplier' ? 'Supplier' : 'Platform'}<span class="t2">${XPF(p.budget)} cap</span></td><td>${stPill(st, { Live: ['ok', 'Live'], Scheduled: ['info', 'Scheduled'], Ended: ['', 'Ended'] })}</td><td class="n">${pf ? `${pf.units} / ${XPF(pf.rev)}` : '—'}</td><td class="n nw">${st !== 'Ended' ? `<button type="button" class="btn ghost sm" data-act="prEnd" data-id="${p.id}">End now</button> ` : `<button type="button" class="btn ghost sm" data-act="prDup" data-id="${p.id}">Duplicate</button> `}<button type="button" class="btn ghost sm" data-act="prEdit" data-id="${p.id}">Edit</button> <button type="button" class="btn ghost sm" data-act="prDel" data-id="${p.id}">Delete</button></td></tr>`; }).join('')}</tbody></table></div>`)}
         ${!formOpen ? '' : card(editing ? 'Edit promotion' : 'New promotion', `${err ? `<p class="err" role="alert">${ic('alert', 's')} ${esc(err)}</p>` : ''}<form class="stack" data-form="prForm" id="pr-form" novalidate><div class="g2"><label class="field"><span>Name (English)</span><input class="input" name="en" value="${esc(d.en)}" data-in="pr" placeholder="Christmas in Tahiti"></label><label class="field"><span>Name (French)</span><input class="input" name="fr" value="${esc(d.fr)}" data-in="pr" placeholder="Noël à Tahiti"></label></div>
           <div class="g3"><label class="field"><span>Discount</span><span class="unit"><input class="input" type="number" name="pct" min="1" max="70" value="${esc(d.pct)}" data-in="pr"><i>%</i></span></label><label class="field"><span>Starts</span><input class="input" type="date" name="from" value="${esc(d.from)}" data-in="pr"></label><label class="field"><span>Ends</span><input class="input" type="date" name="to" value="${esc(d.to)}" data-in="pr"></label></div>
-          <div class="g2"><label class="field"><span>Applies to</span><select class="input" name="scope" data-ch="prSel">${[['all', 'Everything'], ['cat', 'A category'], ['sup', 'A seller'], ['sku', 'Specific SKUs']].map(([k, l]) => `<option value="${k}" ${d.scope === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label><label class="field"><span>Target</span>${tg}</label></div>
+          <div class="g2"><label class="field"><span>Applies to</span><select class="input" name="scope" data-ch="prSel">${[['all', 'Everything'], ['cat', 'A category'], ['sup', 'A supplier'], ['sku', 'Specific SKUs']].map(([k, l]) => `<option value="${k}" ${d.scope === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label><label class="field"><span>Target</span>${tg}</label></div>
           <div class="g3"><label class="field"><span>Customers on</span><select class="input" name="isl" data-ch="prSel">${[['', 'All islands'], ['tahiti', 'Tahiti only'], ['other', 'Islands other than Tahiti']].map(([k, l]) => `<option value="${k}" ${d.isl === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label><label class="field"><span>Funded by</span><select class="input" name="funded" data-ch="prSel"><option value="platform" ${d.funded === 'platform' ? 'selected' : ''}>Platform</option><option value="supplier" ${d.funded === 'supplier' ? 'selected' : ''}>Supplier</option></select></label><label class="field"><span>Discount budget (XPF)</span><input class="input" type="number" name="budget" value="${esc(d.budget)}" data-in="pr"></label></div>
           ${imp ? `<div class="alert ${imp.neg.length ? 'bad' : imp.low.length ? 'warn' : 'ok'}">${ic(imp.low.length ? 'alert' : 'check')}<div><b>${imp.n} products affected</b><small>${imp.low.length ? `${imp.low.length} fall below the ${S.rules.marginFloor}% margin floor${imp.neg.length ? `, ${imp.neg.length} sell at a loss` : ''}: ${imp.low.slice(0, 4).map(r => esc(r.p.en.title) + ' (' + pct(r.m, 'en', 0) + ')').join(', ')}` : 'Margins stay above the floor.'}</small></div></div>` : ''}
           <div class="row"><button type="button" class="btn ghost" data-act="prCheck">Check margin impact</button><button type="button" class="btn" data-act="prSave">${editing ? 'Save changes' : 'Schedule promotion'}</button></div></form>`)}</div>`;
@@ -11010,11 +11250,11 @@ A.fpick = d => { S.ui.fp = d.to; render(); };
       const f = { all: () => true, low: p => p.stock > 0 && p.stock <= lowT, out: p => p.stock === 0 }[tab];
       const val = sum(ps, p => p.stock * p.pv.cost / p.pv.fx), c = k => ps.filter({ all: () => true, low: p => p.stock > 0 && p.stock <= lowT, out: p => p.stock === 0 }[k]).length;
       const rows = ps.filter(f).sort((a, b) => a.stock - b.stock);
-      return PH('Inventory', 'Stock across all sellers, how fast it sells and what to reorder.')
+      return PH('Inventory', 'Stock across all suppliers, how fast it sells and what to reorder.')
         + `<div class="kpis">${kpi('Live SKUs', ps.length)}${kpi('Low stock', c('low'), `${lowT} units or fewer`)}${kpi('Out of stock', c('out'))}${kpi('Stock value at cost', XPF(val))}</div>`
         + `<div class="ftabs">${[['all', 'All'], ['low', 'Low'], ['out', 'Out of stock']].map(([k, l]) => `<button type="button" data-act="invTab" data-to="${k}" aria-pressed="${tab === k}">${l} · ${c(k)}</button>`).join('')}</div>`
-        + `<div class="card"><div class="tscroll"><table class="tbl"><thead><tr><th>SKU</th><th>Product</th><th>Seller</th><th class="n">Stock</th><th class="n">Sold, 30 days</th><th class="n">Days of cover</th><th class="n">Reorder</th><th></th></tr></thead><tbody>${rows.map(p => { const v = velocity(p.id), cover = v ? p.stock / v : null, need = Math.max(0, Math.ceil(v * (sup(p.sup).handling + 40) - p.stock)); return `<tr><td class="mono nw">${p.id}</td><td>${esc(p.en.title)}<span class="t2">${esc(catLabel(p.cat))}</span></td><td>${esc(sup(p.sup).name)}</td><td class="n"><input class="input sm" style="width:72px" type="number" min="0" value="${p.stock}" data-ch="stockEdit" data-id="${p.id}" aria-label="Stock for ${p.id}"> ${p.stock === 0 ? '<span class="pill bad">Out</span>' : p.stock <= lowT ? '<span class="pill warn">Low</span>' : ''}</td><td class="n">${Math.round(v * 30)}</td><td class="n">${cover == null ? '—' : Math.round(cover)}</td><td class="n">${need ? `<b>${need}</b>` : '—'}</td><td class="n">${need || p.stock <= lowT ? `<button type="button" class="btn ghost sm" data-act="restock" data-id="${p.id}" data-n="${Math.max(need, 20)}">Request restock</button>` : ''}</td></tr>`; }).join('') || '<tr><td colspan="8" class="muted">Nothing here.</td></tr>'}</tbody></table></div></div>`
-        + card('Stock update history', (S.stockLog || []).length ? `<div class="tscroll"><table class="tbl"><tbody>${S.stockLog.slice(0, 10).map(e => `<tr><td class="nw">${dtime(e.at)}</td><td class="mono">${e.pid}</td><td>${e.from} → ${e.to}</td><td>${esc(e.by)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Changes made by sellers or admins appear here.</p>');
+        + `<div class="card"><div class="tscroll"><table class="tbl"><thead><tr><th>SKU</th><th>Product</th><th>Supplier</th><th class="n">Stock</th><th class="n">Sold, 30 days</th><th class="n">Days of cover</th><th class="n">Reorder</th><th></th></tr></thead><tbody>${rows.map(p => { const v = velocity(p.id), cover = v ? p.stock / v : null, need = Math.max(0, Math.ceil(v * (sup(p.sup).handling + 40) - p.stock)); return `<tr><td class="mono nw">${p.id}</td><td>${esc(p.en.title)}<span class="t2">${esc(catLabel(p.cat))}</span></td><td>${esc(sup(p.sup).name)}</td><td class="n"><input class="input sm" style="width:72px" type="number" min="0" value="${p.stock}" data-ch="stockEdit" data-id="${p.id}" aria-label="Stock for ${p.id}"> ${p.stock === 0 ? '<span class="pill bad">Out</span>' : p.stock <= lowT ? '<span class="pill warn">Low</span>' : ''}</td><td class="n">${Math.round(v * 30)}</td><td class="n">${cover == null ? '—' : Math.round(cover)}</td><td class="n">${need ? `<b>${need}</b>` : '—'}</td><td class="n">${need || p.stock <= lowT ? `<button type="button" class="btn ghost sm" data-act="restock" data-id="${p.id}" data-n="${Math.max(need, 20)}">Request restock</button>` : ''}</td></tr>`; }).join('') || '<tr><td colspan="8" class="muted">Nothing here.</td></tr>'}</tbody></table></div></div>`
+        + card('Stock update history', (S.stockLog || []).length ? `<div class="tscroll"><table class="tbl"><tbody>${S.stockLog.slice(0, 10).map(e => `<tr><td class="nw">${dtime(e.at)}</td><td class="mono">${e.pid}</td><td>${e.from} → ${e.to}</td><td>${esc(e.by)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Changes made by suppliers or admins appear here.</p>');
     }
     A.invTab = d => { S.ui.invTab = d.to; render(); };
     A.restock = d => { const p = prod(d.id), s = sup(p.sup); mail(s.email, `Restock request: ${p.id}`, `Hello ${s.contact},\n\nPlease restock ${p.en.title} (${p.id}). Suggested quantity: ${d.n} units. Current stock: ${p.stock}.`, { lang: 'en', from: OPS_FROM }); log('audit', `Restock requested ${p.id} × ${d.n} from ${s.name}`); toast(`Restock request sent to ${s.name}`); };
@@ -11024,8 +11264,8 @@ A.fpick = d => { S.ui.fp = d.to; render(); };
       S.ui.perfSeen = true;
       const rows = S.suppliers.filter(supActive).map(s => perfOf(s.id)).sort((a, b) => b.score - a.score);
       return PH('Supplier performance', 'A score from 0 to 100: on-time dispatch 35%, rating 20%, handling speed 15%, stock availability 15%, refunds 15%.')
-        + `<div class="card"><div class="tscroll"><table class="tbl"><thead><tr><th>Seller</th><th>Score</th><th class="n">On-time dispatch</th><th class="n">Handling, actual vs promised</th><th class="n">Rating</th><th class="n">In stock</th><th class="n">Refund rate</th><th class="n">Quote reply</th><th class="n">Units 30d</th></tr></thead><tbody>${rows.map(x => `<tr><td><b>${esc(x.s.name)}</b><span class="t2">${esc(x.s.city)}</span></td><td class="nw"><b>${x.score}</b> ${scoreBar(x.score)}</td><td class="n">${pct(x.onTime, 'en', 0)}<span class="t2">${x.late} late of ${x.n}</span></td><td class="n">${x.actual ? x.actual.toFixed(1) : '—'} vs ${x.promised} d</td><td class="n">${x.avgR ? x.avgR.toFixed(1) : '—'}<span class="t2">${x.nR} reviews</span></td><td class="n">${x.inStock} of ${x.live}</td><td class="n">${pct(x.rr, 'en', 0)}</td><td class="n">${x.qh != null ? Math.round(x.qh) + ' h' : '—'}</td><td class="n">${x.units}</td></tr>`).join('')}</tbody></table></div></div>`
-        + card('Flags', `<ul class="tips">${rows.flatMap(x => [x.onTime < .85 && `${x.s.name}: ${x.late} of ${x.n} shipments were late. Agree a handling target of ${x.promised} days.`, x.oos > 0 && `${x.s.name}: ${x.oos} product${x.oos > 1 ? 's are' : ' is'} out of stock.`, x.avgR && x.avgR < 4 && `${x.s.name}: average rating ${x.avgR.toFixed(1)}. See review insights.`].filter(Boolean)).map(t => `<li>${esc(t)}</li>`).join('') || '<li>All sellers are within targets.</li>'}</ul>`);
+        + `<div class="card"><div class="tscroll"><table class="tbl"><thead><tr><th>Supplier</th><th>Score</th><th class="n">On-time dispatch</th><th class="n">Handling, actual vs promised</th><th class="n">Rating</th><th class="n">In stock</th><th class="n">Refund rate</th><th class="n">Quote reply</th><th class="n">Units 30d</th></tr></thead><tbody>${rows.map(x => `<tr><td><b>${esc(x.s.name)}</b><span class="t2">${esc(x.s.city)}</span></td><td class="nw"><b>${x.score}</b> ${scoreBar(x.score)}</td><td class="n">${pct(x.onTime, 'en', 0)}<span class="t2">${x.late} late of ${x.n}</span></td><td class="n">${x.actual ? x.actual.toFixed(1) : '—'} vs ${x.promised} d</td><td class="n">${x.avgR ? x.avgR.toFixed(1) : '—'}<span class="t2">${x.nR} reviews</span></td><td class="n">${x.inStock} of ${x.live}</td><td class="n">${pct(x.rr, 'en', 0)}</td><td class="n">${x.qh != null ? Math.round(x.qh) + ' h' : '—'}</td><td class="n">${x.units}</td></tr>`).join('')}</tbody></table></div></div>`
+        + card('Flags', `<ul class="tips">${rows.flatMap(x => [x.onTime < .85 && `${x.s.name}: ${x.late} of ${x.n} shipments were late. Agree a handling target of ${x.promised} days.`, x.oos > 0 && `${x.s.name}: ${x.oos} product${x.oos > 1 ? 's are' : ' is'} out of stock.`, x.avgR && x.avgR < 4 && `${x.s.name}: average rating ${x.avgR.toFixed(1)}. See review insights.`].filter(Boolean)).map(t => `<li>${esc(t)}</li>`).join('') || '<li>All suppliers are within targets.</li>'}</ul>`);
     }
 
     /* ----- review sentiment (simulated; Claude Messages API in production) ----- */
@@ -11065,13 +11305,13 @@ A.fpick = d => { S.ui.fp = d.to; render(); };
       const plat = [];
       const del = themeRows.find(x => x.name === 'Delivery speed'); if (del && del.share >= .3) plat.push(`Delivery speed is the top complaint (${Math.round(del.share * 100)}% of mentions are negative). Show island-specific estimates earlier and consider a Papeete stock buffer for best sellers.`);
       const worst = isl.filter(x => x.share >= .5).map(x => zn(x.k, 'en')); if (worst.length) plat.push(`Delivery complaints concentrate on ${worst.join(', ')}. Review carriers and the extra days added for those islands.`);
-      const pk = themeRows.find(x => x.name === 'Packaging and damage'); if (pk && pk.neg >= 2) plat.push(`${pk.neg} reviews report damaged or crushed packaging. Add packing standards to the seller agreement and photograph parcels at the hub.`);
+      const pk = themeRows.find(x => x.name === 'Packaging and damage'); if (pk && pk.neg >= 2) plat.push(`${pk.neg} reviews report damaged or crushed packaging. Add packing standards to the supplier agreement and photograph parcels at the hub.`);
       const rf = themeRows.find(x => x.name === 'Returns and refunds'); if (rf && rf.neg) plat.push('Returns and refunds are slow from remote islands. Offer a prepaid return label or a refund without return for low-value items.');
       const pv = themeRows.find(x => x.name === 'Price and value'); if (pv && pv.neg >= 2) plat.push('Shipping fees to the islands feel high. Test free delivery thresholds by zone.');
       return PH('Review insights', 'Sentiment, themes and suggested improvements from approved reviews in French, English and German.', '<span class="pill acc">Simulated analysis</span>')
         + `<div class="kpis">${kpi('Reviews analysed', rs.length)}${kpi('Average rating', avg.toFixed(1))}${kpi('Positive', pct(all.pos / N, 'en', 0), `${all.pos} reviews`)}${kpi('Negative', pct(all.neg / N, 'en', 0), `${all.neg} reviews`)}</div>`
         + `<div class="cols">${card('Themes customers mention', `<div class="tscroll"><table class="tbl"><thead><tr><th>Theme</th><th class="n">Mentions</th><th>Sentiment</th><th class="n">Negative share</th></tr></thead><tbody>${themeRows.map(x => `<tr><td>${x.name}</td><td class="n">${x.n}</td><td>${mixBar(x)}</td><td class="n">${Math.round(x.share * 100)}%</td></tr>`).join('')}</tbody></table></div><p class="hint">Green positive, grey neutral, red negative.</p>`)}
-        ${card('By seller', `<div class="tscroll"><table class="tbl"><tbody>${bySup.map(x => `<tr><td>${esc(x.s.name)}</td><td class="n">${x.n}</td><td>${mixBar(x)}</td></tr>`).join('')}</tbody></table></div>`)}</div>`
+        ${card('By supplier', `<div class="tscroll"><table class="tbl"><tbody>${bySup.map(x => `<tr><td>${esc(x.s.name)}</td><td class="n">${x.n}</td><td>${mixBar(x)}</td></tr>`).join('')}</tbody></table></div>`)}</div>`
         + `<div class="cols">${card('Improve the products', prodTips.length ? `<ul class="tips">${prodTips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="muted">No product is below 4 stars.</p>')}${card('Improve the platform', plat.length ? `<ul class="tips">${plat.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="muted">No platform issue stands out.</p>')}</div>`
         + `<div class="cols">${card('Delivery sentiment by island', isl.length ? `<div class="tscroll"><table class="tbl"><thead><tr><th>Island</th><th class="n">Delivery mentions</th><th>Sentiment</th></tr></thead><tbody>${isl.map(x => `<tr><td>${esc(zn(x.k, 'en'))}</td><td class="n">${x.n}</td><td>${mixBar(x)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">No delivery mentions.</p>')}${card('Products by rating', `<div class="tscroll"><table class="tbl"><tbody>${byProd.slice(0, 8).map(x => `<tr><td>${esc(x.p.en.title)}</td><td class="n">${x.avg.toFixed(1)}</td><td>${mixBar(x)}</td></tr>`).join('')}</tbody></table></div>`)}</div>`
         + card('Latest negative reviews', `<div class="stack">${negs.map(x => `<div class="panel"><div class="spread"><b>${stars(x.r.rating)} ${esc(x.r.author)} <span class="pill">${esc(prod(x.r.pid).en.title)}</span></b><span class="xs muted">${x.r.lang.toUpperCase()}${x.r.isl ? ' · ' + esc(zn(x.r.isl, 'en')) : ''}</span></div><p class="small">${esc(x.r.text)}</p><div class="row">${x.s.themes.map(t_ => `<span class="pill">${t_}</span>`).join('')}</div></div>`).join('') || '<p class="muted">None.</p>'}</div>`);
@@ -11084,7 +11324,7 @@ A.fpick = d => { S.ui.fp = d.to; render(); };
       if (view === 'login') return AdmLogin();
       const exc = exceptions().length, fa = fxAlerts().length && !S.ui.fxIgnored ? '!' : 0, apps = S.suppliers.filter(x => x.status === 'pending').length;
       const qn = S.quotes.filter(q => q.status === 'submitted' || q.status === 'agreed').length, cr = S.catReq.filter(x => x.status === 'proposed').length;
-      const nav = [['', 'Dashboard', 'home'], ['quotes', 'Supplier quotes', 'coins', qn], ['sheets', 'Price lists', 'file', S.sheets.filter(x => x.status === 'submitted').length], ['pricing', 'Pricing & FX', 'coins', fa], ['markups', 'Markups & taxonomy', 'grid', cr], ['promos', 'Promotions', 'sparkle'], ['sourcing', 'Supplier sourcing & RFQ', 'file', mod().rfqs.filter(r => r.status === 'open' && r.quotes.length).length], ['control', 'Inventory control tower', 'box', lowN()], ['catalog', 'Catalog & translation', 'globe', transCount()], ['orders', 'Orders', 'truck'], ['returns', 'Returns, refunds & disputes', 'ret', mod().cases.filter(c => ['open', 'review', 'escalated'].includes(c.status)).length], ['exceptions', 'Exceptions', 'alert', exc], ['reviews', 'Reviews', 'star', S.reviews.filter(x => x.status === 'pending').length], ['insights', 'Review insights', 'chart'], ['suppliers', 'Sellers', 'users', apps], ['performance', 'Supplier performance', 'clock'], ['crm', 'Marketing & CRM', 'users'], ['bi', 'AI business intelligence', 'sparkle'], ['reports', 'Reports', 'chart'], ['settings', 'Settings', 'gear']];
+      const nav = [['', 'Dashboard', 'home'], ['quotes', 'Supplier quotes', 'coins', qn], ['sheets', 'Price lists', 'file', S.sheets.filter(x => x.status === 'submitted').length], ['pricing', 'Pricing & FX', 'coins', fa], ['markups', 'Markups & taxonomy', 'grid', cr], ['promos', 'Promotions', 'sparkle'], ['sourcing', 'Supplier sourcing & RFQ', 'file', mod().rfqs.filter(r => r.status === 'open' && r.quotes.length).length], ['control', 'Inventory control tower', 'box', lowN()], ['catalog', 'Catalog & translation', 'globe', transCount()], ['orders', 'Orders', 'truck'], ['returns', 'Returns, refunds & disputes', 'ret', mod().cases.filter(c => ['open', 'review', 'escalated'].includes(c.status)).length], ['exceptions', 'Exceptions', 'alert', exc], ['reviews', 'Reviews', 'star', S.reviews.filter(x => x.status === 'pending').length], ['insights', 'Review insights', 'chart'], ['onboarding', 'Supplier onboarding', 'shield', apps], ['suppliers', 'Suppliers', 'users'], ['performance', 'Supplier performance', 'clock'], ['crm', 'Marketing & CRM', 'users'], ['bi', 'AI business intelligence', 'sparkle'], ['reports', 'Reports', 'chart'], ['settings', 'Settings', 'gear']];
       const cur = { sheet: 'sheets', translate: 'catalog', order: 'orders', quote: 'quotes', inventory: 'control' }[view] ?? (view || '');
       let body;
       switch (view) {
@@ -11110,6 +11350,7 @@ A.fpick = d => { S.ui.fp = d.to; render(); };
         case 'exceptions': body = AdmExceptions(); break;
         case 'reviews': body = AdmReviews(); break;
         case 'suppliers': body = AdmSuppliers(); break;
+        case 'onboarding': body = AdmOnboarding(a); break;
         case 'reports': body = AdmReports(); break;
         case 'settings': body = AdmSettings(); break;
         default: body = AdmDash();
@@ -11127,7 +11368,7 @@ const mod = () => {
   const T = now(), orders = S.orders.slice(0, 40), pick = i => orders[i % Math.max(1, orders.length)];
   const cases = [];
   orders.forEach(o => { (o.returns || []).forEach(r => cases.push({ id: r.id, order: o.id, type: 'Return', reason: 'Size too small', amount: o.lines[r.lines[0]] ? sp(prod(o.lines[0].pid) || { pv: { ttc: 0 } }) : 0, status: 'open', at: r.at, sup: o.lines[0].sup })); if (o.dispute) cases.push({ id: 'DSP-' + o.id.slice(3), order: o.id, type: 'Dispute', reason: 'Parcel not received (card scheme chargeback)', amount: o.totals.total, status: 'open', at: o.dispute.at, sup: o.lines[0].sup, due: o.dispute.due }); });
-  [[3, 'Refund', 'Item damaged on arrival (photo attached)', 'review'], [8, 'Return', 'Colour differs from the photo', 'approved'], [12, 'Refund', 'Duplicate payment', 'refunded'], [15, 'Dispute', 'Seller sent wrong size', 'escalated'], [19, 'Return', 'Changed my mind', 'rejected'], [22, 'Refund', 'Late delivery past promised date', 'open']].forEach(([i, type, reason, status], k) => { const o = pick(i); cases.push({ id: (type === 'Dispute' ? 'DSP-' : type === 'Return' ? 'RET-' : 'RFD-') + o.id.slice(3) + 'x', order: o.id, type, reason, amount: Math.round(o.totals.total * (type === 'Refund' ? 1 : .6) / 1000) * 1000, status, at: T - (k + 1) * DAY * 1.3, sup: o.lines[0].sup }); });
+  [[3, 'Refund', 'Item damaged on arrival (photo attached)', 'review'], [8, 'Return', 'Colour differs from the photo', 'approved'], [12, 'Refund', 'Duplicate payment', 'refunded'], [15, 'Dispute', 'Supplier sent wrong size', 'escalated'], [19, 'Return', 'Changed my mind', 'rejected'], [22, 'Refund', 'Late delivery past promised date', 'open']].forEach(([i, type, reason, status], k) => { const o = pick(i); cases.push({ id: (type === 'Dispute' ? 'DSP-' : type === 'Return' ? 'RET-' : 'RFD-') + o.id.slice(3) + 'x', order: o.id, type, reason, amount: Math.round(o.totals.total * (type === 'Refund' ? 1 : .6) / 1000) * 1000, status, at: T - (k + 1) * DAY * 1.3, sup: o.lines[0].sup }); });
   const rf = (id, title, cat, qty, target, due, invited, quotes, status = 'open') => ({ id, title, cat, qty, target, due, invited, quotes, status, at: T - 4 * DAY });
   const q = (sup, price, lead, moq, note, ago) => ({ sup, price, lead, moq, note, at: T - ago * DAY });
   return S.mod = {
@@ -11162,9 +11403,9 @@ function AdmSourcing() {
   const save = sum(aw, r => { const w = r.quotes.find(x => x.sup === r.winner); return w ? (r.target - w.price) * r.qty : 0; });
   const tops = CATS.filter(c => !c.parent);
   const list = card('Requests for quotation', `<div class="tscroll"><table class="tbl"><thead><tr><th>RFQ</th><th>Need</th><th class="n">Qty</th><th class="n">Target</th><th>Closes</th><th class="n">Quotes</th><th>Status</th></tr></thead><tbody>${M.rfqs.map(r => `<tr class="click" data-act="rfqPick" data-id="${r.id}" ${r.id === sel.id ? 'style="background:var(--tile)"' : ''}><td class="mono">${r.id}</td><td><b>${esc(r.title)}</b><span class="t2">${esc(cat(r.cat)?.en || '')} · ${r.invited.map(i => esc(sup(i)?.name.split(' ')[0] || i)).join(', ')}</span></td><td class="n">${r.qty}</td><td class="n">${inr(r.target * 100)}</td><td class="nw">${r.status === 'open' ? dleft(r.due) : '–'}</td><td class="n">${r.quotes.length} / ${r.invited.length}</td><td>${pilln(r.status === 'open' ? 'info' : 'ok', r.status === 'open' ? 'Open' : 'Awarded')}</td></tr>`).join('')}</tbody></table></div>`);
-  const cmp = card(`${sel.id} · quote comparison`, `<p class="muted small">${esc(sel.title)} · ${sel.qty} units · target ${inr(sel.target * 100)} per unit</p>${sel.quotes.length ? `<div class="tscroll"><table class="tbl"><thead><tr><th>Seller</th><th class="n">Unit price</th><th class="n">vs target</th><th class="n">Lead time</th><th class="n">MOQ</th><th class="n">Score</th><th></th></tr></thead><tbody>${[...sel.quotes].sort((a, b) => a.price - b.price).map((x, i) => { const dv = x.price / sel.target - 1, pf = perfOf(x.sup); return `<tr><td><b>${esc(sup(x.sup).name)}</b><span class="t2">${esc(x.note || '')}</span></td><td class="n">${inr(x.price * 100)}</td><td class="n" style="color:var(--${dv <= 0 ? 'ok' : 'bad'},inherit)">${dv > 0 ? '+' : ''}${(dv * 100).toFixed(1)}%</td><td class="n">${x.lead} d</td><td class="n">${x.moq}</td><td class="n">${pf.score}</td><td class="n nw">${sel.status === 'open' ? `<button type="button" class="btn ${i === 0 ? '' : 'ghost'} sm" data-act="rfqAward" data-id="${sel.id}" data-s="${x.sup}">Award</button>` : sel.winner === x.sup ? pilln('ok', 'Winner') : ''}</td></tr>`; }).join('')}</tbody></table></div>${sel.quotes.length > 1 && sel.status === 'open' ? `<div class="alert info">${ic('sparkle')}<div><b>AI suggestion</b><small>${(() => { const b = [...sel.quotes].sort((a, b) => (a.price + a.lead * 8 - perfOf(a.sup).score) - (b.price + b.lead * 8 - perfOf(b.sup).score))[0]; return `${esc(sup(b.sup).name)} gives the best mix of price, lead time and past performance score. Ask the others for a counter-offer before awarding.`; })()}</small></div></div>` : ''}` : '<p class="muted">No quotes yet. Invited sellers are notified in their Sourcing opportunities page.</p>'}`, sel.status === 'open' ? `<button type="button" class="btn ghost sm" data-act="rfqRemind" data-id="${sel.id}">Remind sellers</button>` : '');
-  const frm = card('New request for quotation', `<form class="stack" data-form="rfqSave" novalidate><label class="field"><span>What do you need to source?</span><input class="input" name="title" value="${esc(d.title)}" data-in="rfq" placeholder="Handloom cotton sarees, 40 designs"></label><div class="g3"><label class="field"><span>Category</span><select class="input" name="cat" data-ch="rfqSel">${tops.map(c => `<option value="${c.id}" ${d.cat === c.id ? 'selected' : ''}>${esc(c.en)}</option>`).join('')}</select></label><label class="field"><span>Quantity</span><input class="input" type="number" name="qty" value="${esc(d.qty)}" data-in="rfq"></label><label class="field"><span>Target unit price (INR)</span><input class="input" type="number" name="target" value="${esc(d.target)}" data-in="rfq"></label></div><label class="field"><span>Closes on</span><input class="input" type="date" name="due" value="${esc(d.due)}" data-in="rfq"></label><div><span class="lbl">Invite sellers</span><div class="row">${S.suppliers.filter(supActive).map(s => `<label class="chk"><input type="checkbox" data-ch="rfqInv" value="${s.id}" ${d.invited.includes(s.id) ? 'checked' : ''}> ${esc(s.name)}</label>`).join('')}</div></div>${M.ui.rfqErr ? `<p class="err" role="alert">${esc(M.ui.rfqErr)}</p>` : ''}<div class="row"><button type="submit" class="btn">Send to sellers</button><button type="button" class="btn ghost" data-act="rfqForm" data-on="0">Cancel</button></div></form>`);
-  return PH('Supplier sourcing and RFQ', 'Ask sellers to quote for products you want to add, compare their offers and award the order.', form ? '' : `<button type="button" class="btn" data-act="rfqForm" data-on="1">${ic('plus', 's')} New RFQ</button>`)
+  const cmp = card(`${sel.id} · quote comparison`, `<p class="muted small">${esc(sel.title)} · ${sel.qty} units · target ${inr(sel.target * 100)} per unit</p>${sel.quotes.length ? `<div class="tscroll"><table class="tbl"><thead><tr><th>Supplier</th><th class="n">Unit price</th><th class="n">vs target</th><th class="n">Lead time</th><th class="n">MOQ</th><th class="n">Score</th><th></th></tr></thead><tbody>${[...sel.quotes].sort((a, b) => a.price - b.price).map((x, i) => { const dv = x.price / sel.target - 1, pf = perfOf(x.sup); return `<tr><td><b>${esc(sup(x.sup).name)}</b><span class="t2">${esc(x.note || '')}</span></td><td class="n">${inr(x.price * 100)}</td><td class="n" style="color:var(--${dv <= 0 ? 'ok' : 'bad'},inherit)">${dv > 0 ? '+' : ''}${(dv * 100).toFixed(1)}%</td><td class="n">${x.lead} d</td><td class="n">${x.moq}</td><td class="n">${pf.score}</td><td class="n nw">${sel.status === 'open' ? `<button type="button" class="btn ${i === 0 ? '' : 'ghost'} sm" data-act="rfqAward" data-id="${sel.id}" data-s="${x.sup}">Award</button>` : sel.winner === x.sup ? pilln('ok', 'Winner') : ''}</td></tr>`; }).join('')}</tbody></table></div>${sel.quotes.length > 1 && sel.status === 'open' ? `<div class="alert info">${ic('sparkle')}<div><b>AI suggestion</b><small>${(() => { const b = [...sel.quotes].sort((a, b) => (a.price + a.lead * 8 - perfOf(a.sup).score) - (b.price + b.lead * 8 - perfOf(b.sup).score))[0]; return `${esc(sup(b.sup).name)} gives the best mix of price, lead time and past performance score. Ask the others for a counter-offer before awarding.`; })()}</small></div></div>` : ''}` : '<p class="muted">No quotes yet. Invited suppliers are notified in their Sourcing opportunities page.</p>'}`, sel.status === 'open' ? `<button type="button" class="btn ghost sm" data-act="rfqRemind" data-id="${sel.id}">Remind suppliers</button>` : '');
+  const frm = card('New request for quotation', `<form class="stack" data-form="rfqSave" novalidate><label class="field"><span>What do you need to source?</span><input class="input" name="title" value="${esc(d.title)}" data-in="rfq" placeholder="Handloom cotton sarees, 40 designs"></label><div class="g3"><label class="field"><span>Category</span><select class="input" name="cat" data-ch="rfqSel">${tops.map(c => `<option value="${c.id}" ${d.cat === c.id ? 'selected' : ''}>${esc(c.en)}</option>`).join('')}</select></label><label class="field"><span>Quantity</span><input class="input" type="number" name="qty" value="${esc(d.qty)}" data-in="rfq"></label><label class="field"><span>Target unit price (INR)</span><input class="input" type="number" name="target" value="${esc(d.target)}" data-in="rfq"></label></div><label class="field"><span>Closes on</span><input class="input" type="date" name="due" value="${esc(d.due)}" data-in="rfq"></label><div><span class="lbl">Invite suppliers</span><div class="row">${S.suppliers.filter(supActive).map(s => `<label class="chk"><input type="checkbox" data-ch="rfqInv" value="${s.id}" ${d.invited.includes(s.id) ? 'checked' : ''}> ${esc(s.name)}</label>`).join('')}</div></div>${M.ui.rfqErr ? `<p class="err" role="alert">${esc(M.ui.rfqErr)}</p>` : ''}<div class="row"><button type="submit" class="btn">Send to suppliers</button><button type="button" class="btn ghost" data-act="rfqForm" data-on="0">Cancel</button></div></form>`);
+  return PH('Supplier sourcing and RFQ', 'Ask suppliers to quote for products you want to add, compare their offers and award the order.', form ? '' : `<button type="button" class="btn" data-act="rfqForm" data-on="1">${ic('plus', 's')} New RFQ</button>`)
     + `<div class="kpis">${kpi('Open RFQs', open.length)}${kpi('Quotes received', qn)}${kpi('Awarded', aw.length)}${kpi('Saved vs target', inr(Math.max(0, save) * 100), 'On awarded RFQs')}</div>`
     + (form ? frm : `<div class="stack">${list}${cmp}</div>`);
 }
@@ -11175,9 +11416,9 @@ CH.rfqSel = el => { mod().ui.rfqDraft[el.name] = el.value; };
 CH.rfqInv = el => { const d = mod().ui.rfqDraft; d.invited = el.checked ? [...new Set([...d.invited, el.value])] : d.invited.filter(x => x !== el.value); };
 FORMS.rfqSave = () => {
   const M = mod(), d = M.ui.rfqDraft, qty = +d.qty, tg = +d.target;
-  if (!d.title.trim() || !(qty > 0) || !(tg > 0) || !d.invited.length) { M.ui.rfqErr = 'Add a title, quantity, target price and invite at least one seller.'; return render(); }
+  if (!d.title.trim() || !(qty > 0) || !(tg > 0) || !d.invited.length) { M.ui.rfqErr = 'Add a title, quantity, target price and invite at least one supplier.'; return render(); }
   const id = 'RFQ-' + (105 + M.rfqs.length - 4); M.rfqs.unshift({ id, title: d.title.trim(), cat: d.cat, qty, target: tg, due: +new Date(d.due + 'T23:59:00'), invited: [...d.invited], quotes: [], status: 'open', at: now() });
-  log('email', `RFQ ${id} sent to ${d.invited.map(i => sup(i).name).join(', ')}`); M.ui.rfq = id; M.ui.rfqForm = false; M.ui.rfqDraft = null; render(); toast('RFQ sent to sellers');
+  log('email', `RFQ ${id} sent to ${d.invited.map(i => sup(i).name).join(', ')}`); M.ui.rfq = id; M.ui.rfqForm = false; M.ui.rfqDraft = null; render(); toast('RFQ sent to suppliers');
 };
 A.rfqAward = d => { const r = mod().rfqs.find(x => x.id === d.id); r.status = 'awarded'; r.winner = d.s; log('audit', `${r.id} awarded to ${sup(d.s).name} by ${ADMIN}`); render(); toast('Awarded to ' + sup(d.s).name); };
 A.rfqRemind = d => { const r = mod().rfqs.find(x => x.id === d.id); log('email', `Reminder for ${r.id} sent to ${r.invited.filter(i => !r.quotes.some(q => q.sup === i)).map(i => sup(i).name).join(', ') || 'no one'}`); toast('Reminder sent'); };
@@ -11194,11 +11435,11 @@ function AdmControl() {
   const val = sum(rows, r => (r.p.stock || 0) * (r.p.pv?.landed || 0));
   const tabs = [['attn', 'Needs attention', rows.filter(x => x.risk !== 'ok').length], ['out', 'Stock-out risk', rows.filter(r => r.risk === 'out' || r.risk === 'crit').length], ['over', 'Overstock', rows.filter(r => r.risk === 'over').length], ['all', 'All', rows.length]].map(([k, l, n]) => `<button type="button" data-act="cTab" data-to="${k}" aria-pressed="${tab === k}">${l} · ${n}</button>`).join('');
   const inb = [['ASN-3381', 'Banaras & Lucknow Weaves', 'Chennai hub', 'Papeete', 'In transit', 'ok', 6, 'Air freight, 42 parcels'], ['ASN-3379', 'Jaipur Heritage Crafts', 'Jaipur', 'Chennai hub', 'At origin', 'info', 3, 'Pickup scheduled'], ['ASN-3374', 'Kerala Spice & Ayurveda', 'Kochi', 'Chennai hub', 'Customs hold', 'warn', 9, 'Awaiting FSSAI document']];
-  return PH('Inventory control tower', 'One view of stock health across every seller and the Chennai hub: what will run out, what is stuck and what to reorder.')
+  return PH('Inventory control tower', 'One view of stock health across every supplier and the Chennai hub: what will run out, what is stuck and what to reorder.')
     + `<div class="kpis">${kpi('Stock value (landed)', XPF(val))}${kpi('Stock-out risk', rows.filter(r => r.risk === 'out' || r.risk === 'crit').length, 'Under 10 days of cover')}${kpi('Overstock', rows.filter(r => r.risk === 'over').length, 'Over 120 days of cover')}${kpi('Reserved units', sum(rows, r => r.res), 'Paid, not yet shipped')}</div>`
     + `<div class="ftabs">${tabs}</div>`
-    + card('Stock by SKU', `<div class="tscroll"><table class="tbl"><thead><tr><th>Product</th><th>Seller</th><th class="n">On hand</th><th class="n">Reserved</th><th class="n">Available</th><th class="n">Sold / day</th><th class="n">Cover</th><th>Status</th><th class="n">Reorder</th><th></th></tr></thead><tbody>${list.map(r => `<tr><td><b>${esc(r.p.en.title)}</b><span class="t2 mono">${r.p.id}</span></td><td>${esc(sup(r.p.sup).name)}</td><td class="n">${r.p.stock ?? 0}</td><td class="n">${r.res}</td><td class="n">${r.av}</td><td class="n">${r.v.toFixed(2)}</td><td class="n">${r.cover > 900 ? '–' : Math.round(r.cover) + ' d'}</td><td>${pilln(...RISK[r.risk])}</td><td class="n">${r.need || '–'}</td><td class="n nw">${r.need ? (M.restock[r.p.id] ? `<span class="muted small">Requested ${dshort(M.restock[r.p.id])}</span>` : `<button type="button" class="btn ghost sm" data-act="restock" data-id="${r.p.id}" data-n="${r.need}">Request ${r.need}</button>`) : ''}</td></tr>`).join('') || '<tr><td colspan="10" class="muted">Nothing here.</td></tr>'}</tbody></table></div>`)
-    + card('Inbound shipments', `<p class="muted small">Sample data for the hub flow. Live tracking comes from the carrier integration.</p><div class="tscroll"><table class="tbl"><thead><tr><th>Shipment</th><th>Seller</th><th>From</th><th>To</th><th>Status</th><th class="n">ETA</th><th>Note</th></tr></thead><tbody>${inb.map(x => `<tr><td class="mono">${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${pilln(x[5], x[4])}</td><td class="n">${dshort(now() + x[6] * DAY)}</td><td>${x[7]}</td></tr>`).join('')}</tbody></table></div>`);
+    + card('Stock by SKU', `<div class="tscroll"><table class="tbl"><thead><tr><th>Product</th><th>Supplier</th><th class="n">On hand</th><th class="n">Reserved</th><th class="n">Available</th><th class="n">Sold / day</th><th class="n">Cover</th><th>Status</th><th class="n">Reorder</th><th></th></tr></thead><tbody>${list.map(r => `<tr><td><b>${esc(r.p.en.title)}</b><span class="t2 mono">${r.p.id}</span></td><td>${esc(sup(r.p.sup).name)}</td><td class="n">${r.p.stock ?? 0}</td><td class="n">${r.res}</td><td class="n">${r.av}</td><td class="n">${r.v.toFixed(2)}</td><td class="n">${r.cover > 900 ? '–' : Math.round(r.cover) + ' d'}</td><td>${pilln(...RISK[r.risk])}</td><td class="n">${r.need || '–'}</td><td class="n nw">${r.need ? (M.restock[r.p.id] ? `<span class="muted small">Requested ${dshort(M.restock[r.p.id])}</span>` : `<button type="button" class="btn ghost sm" data-act="restock" data-id="${r.p.id}" data-n="${r.need}">Request ${r.need}</button>`) : ''}</td></tr>`).join('') || '<tr><td colspan="10" class="muted">Nothing here.</td></tr>'}</tbody></table></div>`)
+    + card('Inbound shipments', `<p class="muted small">Sample data for the hub flow. Live tracking comes from the carrier integration.</p><div class="tscroll"><table class="tbl"><thead><tr><th>Shipment</th><th>Supplier</th><th>From</th><th>To</th><th>Status</th><th class="n">ETA</th><th>Note</th></tr></thead><tbody>${inb.map(x => `<tr><td class="mono">${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${pilln(x[5], x[4])}</td><td class="n">${dshort(now() + x[6] * DAY)}</td><td>${x[7]}</td></tr>`).join('')}</tbody></table></div>`);
 }
 A.cTab = d => { mod().ui.ctab = d.to; render(); };
 A.restock = d => { const p = prod(d.id); mod().restock[d.id] = now(); log('email', `Restock request: ${d.n} × ${p.id} sent to ${sup(p.sup).name}`); render(); toast('Restock requested from ' + sup(p.sup).name); };
@@ -11211,14 +11452,14 @@ function AdmReturns() {
   const tabs = [['todo', 'To handle', cs.filter(c => ['open', 'review', 'escalated'].includes(c.status)).length], ['done', 'Resolved', cs.filter(c => ['approved', 'refunded', 'rejected'].includes(c.status)).length], ['all', 'All', cs.length]].map(([k, l, n]) => `<button type="button" data-act="rTab" data-to="${k}" aria-pressed="${tab === k}">${l} · ${n}</button>`).join('');
   const act = c => c.status === 'refunded' || c.status === 'rejected' ? '' : `<div class="row" style="flex-wrap:nowrap">${c.status === 'approved' ? `<button type="button" class="btn sm" data-act="caseDo" data-id="${c.id}" data-do="refunded">Issue refund</button>` : `<button type="button" class="btn sm" data-act="caseDo" data-id="${c.id}" data-do="approved">Approve</button><button type="button" class="btn ghost sm" data-act="caseDo" data-id="${c.id}" data-do="rejected">Reject</button>`}${c.status !== 'escalated' && c.type !== 'Return' ? `<button type="button" class="btn ghost sm" data-act="caseDo" data-id="${c.id}" data-do="escalated">Escalate</button>` : ''}</div>`;
   const byS = S.suppliers.filter(supActive).map(s => { const n = S.orders.filter(o => o.lines.some(l => l.sup === s.id)).length || 1, k = cs.filter(c => c.sup === s.id).length; return { s, k, r: k / n }; });
-  return PH('Returns, refunds and disputes', 'Review each case, decide quickly and keep the seller and the customer informed. Card disputes have a response deadline.')
+  return PH('Returns, refunds and disputes', 'Review each case, decide quickly and keep the supplier and the customer informed. Card disputes have a response deadline.')
     + `<div class="kpis">${kpi('To handle', cs.filter(c => ['open', 'review', 'escalated'].includes(c.status)).length)}${kpi('Refunded', XPF(sum(cs.filter(c => c.status === 'refunded'), c => c.amount)), 'This period')}${kpi('Open disputes', cs.filter(c => c.type === 'Dispute' && !['refunded', 'rejected', 'approved'].includes(c.status)).length, 'Respond before the deadline')}${kpi('Return rate', pct(cs.filter(c => c.type === 'Return').length / Math.max(1, S.orders.length), 'en', 1), 'Of orders')}</div>`
     + `<div class="ftabs">${tabs}</div>`
-    + card('Cases', `<div class="tscroll"><table class="tbl"><thead><tr><th>Case</th><th>Order</th><th>Type</th><th>Reason</th><th>Seller</th><th class="n">Amount</th><th>Opened</th><th>Status</th><th></th></tr></thead><tbody>${list.map(c => `<tr><td class="mono">${c.id}</td><td class="mono">${c.order}</td><td>${c.type}</td><td>${esc(c.reason)}${c.due ? `<span class="t2" style="color:var(--bad)">Respond by ${dshort(c.due)}</span>` : ''}</td><td>${esc(sup(c.sup)?.name || '')}</td><td class="n">${XPF(c.amount)}</td><td class="nw">${dshort(c.at)}</td><td>${casePill(c.status)}</td><td class="n">${act(c)}</td></tr>`).join('') || '<tr><td colspan="9" class="muted">No cases here.</td></tr>'}</tbody></table></div>`)
-    + card('Cases by seller', `<div class="tscroll"><table class="tbl"><tbody>${byS.map(x => `<tr><td>${esc(x.s.name)}</td><td class="n">${x.k} cases</td><td class="n">${pct(x.r, 'en', 0)} of their orders</td></tr>`).join('')}</tbody></table></div>`);
+    + card('Cases', `<div class="tscroll"><table class="tbl"><thead><tr><th>Case</th><th>Order</th><th>Type</th><th>Reason</th><th>Supplier</th><th class="n">Amount</th><th>Opened</th><th>Status</th><th></th></tr></thead><tbody>${list.map(c => `<tr><td class="mono">${c.id}</td><td class="mono">${c.order}</td><td>${c.type}</td><td>${esc(c.reason)}${c.due ? `<span class="t2" style="color:var(--bad)">Respond by ${dshort(c.due)}</span>` : ''}</td><td>${esc(sup(c.sup)?.name || '')}</td><td class="n">${XPF(c.amount)}</td><td class="nw">${dshort(c.at)}</td><td>${casePill(c.status)}</td><td class="n">${act(c)}</td></tr>`).join('') || '<tr><td colspan="9" class="muted">No cases here.</td></tr>'}</tbody></table></div>`)
+    + card('Cases by supplier', `<div class="tscroll"><table class="tbl"><tbody>${byS.map(x => `<tr><td>${esc(x.s.name)}</td><td class="n">${x.k} cases</td><td class="n">${pct(x.r, 'en', 0)} of their orders</td></tr>`).join('')}</tbody></table></div>`);
 }
 A.rTab = d => { mod().ui.rtab = d.to; render(); };
-A.caseDo = d => { const c = mod().cases.find(x => x.id === d.id); c.status = d.do; log(d.do === 'refunded' ? 'api' : 'audit', `Case ${c.id}: ${d.do}${d.do === 'refunded' ? ' · refund of ' + XPF(c.amount) + ' sent to the customer’s card' : ''} by ${ADMIN}`); render(); toast({ approved: 'Return approved', refunded: 'Refund issued', rejected: 'Case rejected', escalated: 'Escalated to the seller' }[d.do]); };
+A.caseDo = d => { const c = mod().cases.find(x => x.id === d.id); c.status = d.do; log(d.do === 'refunded' ? 'api' : 'audit', `Case ${c.id}: ${d.do}${d.do === 'refunded' ? ' · refund of ' + XPF(c.amount) + ' sent to the customer’s card' : ''} by ${ADMIN}`); render(); toast({ approved: 'Return approved', refunded: 'Refund issued', rejected: 'Case rejected', escalated: 'Escalated to the supplier' }[d.do]); };
 
 /* ---------- Admin: Marketing and CRM ---------- */
 function crmSegments() {
@@ -11260,7 +11501,7 @@ FORMS.crmSend = () => { const M = mod(), d = M.ui.msg; if (!d.subject.trim() || 
 const AI_CHIPS = {
   customer: [['Cherche en langage naturel', 'Search in plain words', 'un sari en soie pour un mariage', 'a silk saree for a wedding'], ['Selon mon budget', 'Within my budget', 'un cadeau à moins de 15 000 XPF', 'a gift under 15000 XPF'], ['Comparer', 'Compare', 'compare un sari en soie et un ensemble kurta', 'compare a silk saree and a kurta set'], ['Ma commande', 'My order', 'où est ma commande ?', 'where is my order?'], ['Traduire / expliquer', 'Translate / explain', 'explique le sari banarasi en anglais', 'explain the banarasi saree in French']],
   supplier: [['Prix compétitifs', 'Competitive prices', '', 'Recommend competitive supply prices'], ['Demande en hausse', 'Rising demand', '', 'Which of my products have increasing demand?'], ['Stock à prévoir', 'Inventory forecast', '', 'Forecast my inventory requirements'], ['Avis clients', 'Customer feedback', '', 'Summarize customer feedback'], ['Quoi lister', 'What to list', '', 'Which products should I list next?'], ['Sous-performance', 'Underperforming', '', 'Why is my weakest product underperforming?']],
-  admin: [['Ventes', 'Sales', '', 'How are sales doing in the last 30 days?'], ['Sentiment', 'Sentiment', '', 'What is customer sentiment and what is trending?'], ['Vendeurs', 'Sellers', '', 'Analyse supplier performance'], ['Prévision', 'Demand forecast', '', 'Forecast demand for the next 30 days'], ['Prix', 'Pricing', '', 'Recommend pricing changes'], ['Sourcing', 'Sourcing', '', 'What should we source next?'], ['Transport', 'Shipping', '', 'How can we reduce shipping cost?'], ['Anomalies', 'Anomalies', '', 'Detect anomalies in orders and payments'], ['Rapport', 'Report', '', 'Write the weekly business report']],
+  admin: [['Ventes', 'Sales', '', 'How are sales doing in the last 30 days?'], ['Sentiment', 'Sentiment', '', 'What is customer sentiment and what is trending?'], ['Vendeurs', 'Suppliers', '', 'Analyse supplier performance'], ['Prévision', 'Demand forecast', '', 'Forecast demand for the next 30 days'], ['Prix', 'Pricing', '', 'Recommend pricing changes'], ['Sourcing', 'Sourcing', '', 'What should we source next?'], ['Transport', 'Shipping', '', 'How can we reduce shipping cost?'], ['Anomalies', 'Anomalies', '', 'Detect anomalies in orders and payments'], ['Rapport', 'Report', '', 'Write the weekly business report']],
 };
 const NL_SYN = { mariage: ['wedding', 'silk', 'sherwani', 'saree'], wedding: ['silk', 'sherwani', 'saree', 'kundan'], fete: ['festive', 'silk'], festive: ['silk', 'puja'], cadeau: ['gift', 'brass', 'tea', 'lamp', 'diya'], gift: ['brass', 'tea', 'lamp', 'diya', 'spice'], bijou: ['jewellery', 'necklace', 'earrings'], bijoux: ['jewellery', 'necklace', 'earrings'], jewelry: ['jewellery'], robe: ['saree'], sari: ['saree'], saris: ['saree'], homme: ['men', 'kurta', 'sherwani'], men: ['kurta', 'sherwani', 'nehru'], epices: ['spice', 'turmeric', 'cardamom'], epice: ['spice'], the: ['tea'], diwali: ['diya', 'lamp', 'puja', 'brass'], maison: ['home', 'brass', 'wood'], deco: ['brass', 'wood', 'decor'], bien: ['ayurveda', 'wellness'] };
 function nlSearch(q, pool = liveProducts()) {
@@ -11286,7 +11527,7 @@ function aiReply(persona, q) {
       const two = [...new Set(parts)].slice(0, 2).length === 2 ? [...new Set(parts)].slice(0, 2) : nlSearch(q).slice(0, 2);
       if (two.length < 2) return { t: T('Dites-moi quels deux produits comparer, par exemple « compare un sari en soie et un ensemble kurta ».', 'Tell me which two products to compare, for example “compare a silk saree and a kurta set”.') };
       const [a, b] = two, c = p => pt(p, l);
-      return { t: T(`${c(a).title} coûte ${XPF(sp(a))}, contre ${XPF(sp(b))} pour ${c(b).title}. ${sp(a) < sp(b) ? 'Le premier est plus abordable' : 'Le second est plus abordable'}${starsOf(a.id) && starsOf(b.id) ? `, et ${starsOf(a.id) >= starsOf(b.id) ? 'le premier' : 'le second'} est mieux noté` : ''}.`, `${c(a).title} costs ${XPF(sp(a))}, against ${XPF(sp(b))} for ${c(b).title}. ${sp(a) < sp(b) ? 'The first is more affordable' : 'The second is more affordable'}${starsOf(a.id) && starsOf(b.id) ? `, and ${starsOf(a.id) >= starsOf(b.id) ? 'the first' : 'the second'} is rated higher` : ''}.`), head: [T('', ''), c(a).title.slice(0, 34), c(b).title.slice(0, 34)], rows: [[T('Prix', 'Price'), XPF(sp(a)), XPF(sp(b))], [T('Matière', 'Material'), c(a).mat || '–', c(b).mat || '–'], [T('Vendeur', 'Seller'), sup(a.sup).name, sup(b.sup).name], [T('Note', 'Rating'), starsOf(a.id) ? num1(starsOf(a.id), l) + ' / 5' : '–', starsOf(b.id) ? num1(starsOf(b.id), l) + ' / 5' : '–'], [T('Livraison', 'Delivery'), range(eda([a.sup], 'std', now(), S.settings.mode, a.mto).min, eda([a.sup], 'std', now(), S.settings.mode, a.mto).max, l), range(eda([b.sup], 'std', now(), S.settings.mode, b.mto).min, eda([b.sup], 'std', now(), S.settings.mode, b.mto).max, l)]], items: [a.id, b.id] };
+      return { t: T(`${c(a).title} coûte ${XPF(sp(a))}, contre ${XPF(sp(b))} pour ${c(b).title}. ${sp(a) < sp(b) ? 'Le premier est plus abordable' : 'Le second est plus abordable'}${starsOf(a.id) && starsOf(b.id) ? `, et ${starsOf(a.id) >= starsOf(b.id) ? 'le premier' : 'le second'} est mieux noté` : ''}.`, `${c(a).title} costs ${XPF(sp(a))}, against ${XPF(sp(b))} for ${c(b).title}. ${sp(a) < sp(b) ? 'The first is more affordable' : 'The second is more affordable'}${starsOf(a.id) && starsOf(b.id) ? `, and ${starsOf(a.id) >= starsOf(b.id) ? 'the first' : 'the second'} is rated higher` : ''}.`), head: [T('', ''), c(a).title.slice(0, 34), c(b).title.slice(0, 34)], rows: [[T('Prix', 'Price'), XPF(sp(a)), XPF(sp(b))], [T('Matière', 'Material'), c(a).mat || '–', c(b).mat || '–'], [T('Vendeur', 'Supplier'), sup(a.sup).name, sup(b.sup).name], [T('Note', 'Rating'), starsOf(a.id) ? num1(starsOf(a.id), l) + ' / 5' : '–', starsOf(b.id) ? num1(starsOf(b.id), l) + ' / 5' : '–'], [T('Livraison', 'Delivery'), range(eda([a.sup], 'std', now(), S.settings.mode, a.mto).min, eda([a.sup], 'std', now(), S.settings.mode, a.mto).max, l), range(eda([b.sup], 'std', now(), S.settings.mode, b.mto).min, eda([b.sup], 'std', now(), S.settings.mode, b.mto).max, l)]], items: [a.id, b.id] };
     }
     if (/traduis|translate|explique|explain|c est quoi|what is|signifie|meaning|en francais|in french|in english|en anglais/.test(n)) {
       const p = nlSearch(q.replace(/traduis|translate|explique|explain|en anglais|in english|en français|in french/gi, ''))[0];
@@ -11309,21 +11550,21 @@ function aiReply(persona, q) {
     if (/forecast|inventory|stock|reorder|restock/.test(n)) { const need = rs.map(r => ({ ...r, need: Math.max(0, Math.ceil(r.v * 45 - r.av)), cover: r.v ? r.av / r.v : 999 })).sort((a, b) => a.cover - b.cover).slice(0, 7); return { t: 'Forecast for the next 45 days, based on the last 30 days of sales:', head: ['Product', 'Available', 'Sold / day', 'Days of cover', 'Make / send'], rows: need.map(r => [r.p.en.title.slice(0, 36), r.av, r.v.toFixed(2), r.cover > 900 ? '–' : Math.round(r.cover), r.need || '–']) }; }
     if (/feedback|review|avis|customers say|summar/.test(n)) { const rv = S.reviews.filter(x => x.status === 'approved' && prod(x.pid)?.sup === sid); const avg = rv.length ? sum(rv, x => x.rating) / rv.length : 0, neg = rv.filter(x => x.rating <= 3); return { t: rv.length ? `${rv.length} reviews, average ${avg.toFixed(1)} / 5. ${neg.length ? `${neg.length} are below 4 stars; the common points are: ${[...new Set(neg.map(x => rvEn(x).split(/[.!]/)[0]).filter(Boolean))].slice(0, 3).join('; ')}.` : 'Customers are happy, praising quality and finishing.'}` : 'No reviews yet. Ask buyers to review after delivery.' }; }
     if (/list|add|recommend|new product|source|sell next/.test(n)) { const have = new Set(mine.map(p => topOf(p.cat))); const top = CATS.filter(c => !c.parent).map(c => ({ c, u: sum(liveProducts().filter(p => topOf(p.cat) === c.id), p => unitsSince(p.id, 30)), k: liveProducts().filter(p => topOf(p.cat) === c.id).length })).sort((a, b) => b.u / Math.max(1, b.k) - a.u / Math.max(1, a.k)); return { t: 'Categories where customers buy a lot but few products exist. These are the best places to add listings:', head: ['Category', 'Units 30 d', 'Products listed', 'Idea'], rows: top.slice(0, 4).map(x => [x.c.en, x.u, x.k, ({ ethnic: 'Cotton and linen sarees, festive dupattas', jewel: 'Silver and oxidised sets, bridal sets', home: 'Brass décor, hand-block textiles', puja: 'Incense and puja thali sets', food: 'Spice mixes, ready-to-cook kits', wellness: 'Ayurvedic oils, herbal balms' })[x.c.id] || 'Bestselling variants']) }; }
-    if (/why|underperform|slow|weak|not selling|worst/.test(n)) { const w = rs.filter(r => r.p.stock > 0).sort((a, b) => a.v - b.v)[0]; if (!w) return { t: 'All your products are selling. Great.' }; const rt = rating(w.p.id), why = []; if (w.pos > .15) why.push(`it is priced ${Math.round(w.pos * 100)}% above similar products`); if (rt.n && rt.avg < 4) why.push(`its rating is ${rt.avg.toFixed(1)} / 5`); if (!rt.n) why.push('it has no reviews yet'); if ((sup(sid).handling || 3) > 4) why.push(`dispatch time is ${sup(sid).handling} days`); if (!why.length) why.push('it is simply new in the catalogue'); return { t: `${w.p.en.title} sold ${w.u30} units in 30 days. Likely reasons: ${why.join(', ')}. Suggested next step: ${w.pos > .15 ? 'lower the supply price or run a seller-funded promotion' : 'add a second photo and a clearer title to lift conversion'}.`, items: [w.p.id] }; }
+    if (/why|underperform|slow|weak|not selling|worst/.test(n)) { const w = rs.filter(r => r.p.stock > 0).sort((a, b) => a.v - b.v)[0]; if (!w) return { t: 'All your products are selling. Great.' }; const rt = rating(w.p.id), why = []; if (w.pos > .15) why.push(`it is priced ${Math.round(w.pos * 100)}% above similar products`); if (rt.n && rt.avg < 4) why.push(`its rating is ${rt.avg.toFixed(1)} / 5`); if (!rt.n) why.push('it has no reviews yet'); if ((sup(sid).handling || 3) > 4) why.push(`dispatch time is ${sup(sid).handling} days`); if (!why.length) why.push('it is simply new in the catalogue'); return { t: `${w.p.en.title} sold ${w.u30} units in 30 days. Likely reasons: ${why.join(', ')}. Suggested next step: ${w.pos > .15 ? 'lower the supply price or run a supplier-funded promotion' : 'add a second photo and a clearer title to lift conversion'}.`, items: [w.p.id] }; }
     return { t: 'I can help with prices, demand, stock forecasts, customer feedback, what to list next and why a product is slow. Pick one of the suggestions below.' };
   }
   /* admin */
   const rev = (d, f = now()) => sum(S.orders.filter(o => o.at >= f - d * DAY && o.at <= f), orderTotal);
   if (/sale|revenue|ventes|how are|doing/.test(n)) { const a = rev(30), b = rev(30, now() - 30 * DAY), by = {}; S.orders.filter(o => o.at >= now() - 30 * DAY).forEach(o => o.lines.forEach(ln => { const k = topOf(prod(ln.pid)?.cat || ''); by[k] = (by[k] || 0) + ln.unit * ln.qty; })); const top = Object.entries(by).sort((x, y) => y[1] - x[1]); return { t: `Revenue in the last 30 days is ${XPF(a)} (${b ? (a / b - 1 >= 0 ? '+' : '') + Math.round((a / b - 1) * 100) + '% vs the previous 30 days' : 'no earlier period to compare'}) from ${S.orders.filter(o => o.at >= now() - 30 * DAY).length} orders.`, head: ['Category', 'Revenue 30 d', 'Share'], rows: top.slice(0, 6).map(([k, v]) => [cat(k)?.en || k, XPF(v), Math.round(v / Math.max(1, a) * 100) + '%']) }; }
   if (/sentiment|trend|review|avis/.test(n)) { const rv = S.reviews.filter(x => x.status === 'approved'), avg = rv.length ? sum(rv, x => x.rating) / rv.length : 0, neg = rv.filter(x => x.rating <= 3), by = {}; rv.forEach(x => { const k = topOf(prod(x.pid)?.cat || ''); (by[k] ||= []).push(x.rating); }); return { t: `Average rating is ${avg.toFixed(1)} / 5 across ${rv.length} reviews (FR, EN, DE). ${neg.length} are 3 stars or less, mostly about ${['size and fit', 'delivery time', 'colour accuracy'][neg.length % 3]}.`, head: ['Category', 'Reviews', 'Average'], rows: Object.entries(by).map(([k, v]) => [cat(k)?.en || k, v.length, (sum(v) / v.length).toFixed(1)]).sort((a, b) => b[2] - a[2]) }; }
-  if (/supplier|seller|vendor|performance/.test(n)) return { t: 'Seller scorecard, combining on-time dispatch, handling time, ratings, stock availability and refunds:', head: ['Seller', 'Score', 'On-time', 'Rating', 'Out of stock'], rows: S.suppliers.filter(supActive).map(s => perfOf(s.id)).sort((a, b) => b.score - a.score).map(P => [P.s.name, P.score + ' / 100', Math.round(P.onTime * 100) + '%', P.avgR ? P.avgR.toFixed(1) : '–', P.oos]) };
+  if (/supplier|seller|vendor|performance/.test(n)) return { t: 'Supplier scorecard, combining on-time dispatch, handling time, ratings, stock availability and refunds:', head: ['Supplier', 'Score', 'On-time', 'Rating', 'Out of stock'], rows: S.suppliers.filter(supActive).map(s => perfOf(s.id)).sort((a, b) => b.score - a.score).map(P => [P.s.name, P.score + ' / 100', Math.round(P.onTime * 100) + '%', P.avgR ? P.avgR.toFixed(1) : '–', P.oos]) };
   if (/forecast|demand|predict/.test(n)) return { t: 'Expected units over the next 30 days, from the last 60 days of orders:', head: ['Category', 'Last 30 d', 'Forecast', 'Trend'], rows: forecastRows().map(r => [r.c.en, r.u, r.f, (r.g >= 0 ? '+' : '') + Math.round(r.g * 100) + '%']) };
   if (/pric|margin|discount/.test(n)) return { t: 'Suggested price actions, based on sell-through and stock cover:', head: ['Product', 'Signal', 'Suggestion'], rows: priceRecs().slice(0, 6).map(r => [r.p.en.title.slice(0, 36), r.why, r.act]) };
   if (/sourc|source|rfq|new product|add/.test(n)) return { t: 'Best sourcing opportunities by demand per listed product. Each one can become an RFQ in one click.', head: ['Category', 'Units 30 d', 'Products', 'Suggested RFQ'], rows: sourceRecs().slice(0, 4).map(r => [r.c.en, r.u, r.k, r.idea]), links: [['Open Supplier sourcing', '#/admin/sourcing']] };
   if (/ship|transport|logistic|freight|parcel|cost/.test(n)) { const s = shipStats(); return { t: `${s.multi} of ${S.orders.length} orders split into several parcels. Consolidating them at the Chennai hub would save about ${XPF(s.save)} on the sample orders (assuming ${XPF(s.fee)} per extra parcel). Express is used on ${s.exp} orders; keep it for gifts and urgent items.` }; }
   if (/anomal|fraud|suspicious|unusual|payment/.test(n)) { const an = anomalies(); return { t: an.length ? `${an.length} items worth a look:` : 'No anomalies detected.', head: ['Type', 'Reference', 'Why flagged'], rows: an.slice(0, 7).map(a => [a.t, a.ref, a.why]) }; }
   if (/report|weekly|summary/.test(n)) return { t: weeklyReport() };
-  return { t: 'Ask me about sales, sentiment, seller performance, demand forecast, pricing, sourcing, shipping cost, anomalies or the weekly report.' };
+  return { t: 'Ask me about sales, sentiment, supplier performance, demand forecast, pricing, sourcing, shipping cost, anomalies or the weekly report.' };
 }
 function forecastRows() { return CATS.filter(c => !c.parent).map(c => { const ps = liveProducts().filter(p => topOf(p.cat) === c.id), u = sum(ps, p => unitsSince(p.id, 30)), u0 = sum(ps, p => unitsSince(p.id, 30, now() - 30 * DAY)), g = u0 ? Math.max(-.3, Math.min(.5, u / u0 - 1)) : 0; return { c, u, g, f: Math.round(u * (1 + g)) }; }).sort((a, b) => b.f - a.f); }
 function priceRecs() {
@@ -11340,7 +11581,7 @@ function anomalies() {
 }
 function weeklyReport() {
   const o7 = S.orders.filter(o => o.at >= now() - 7 * DAY), r7 = sum(o7, orderTotal), r0 = sum(S.orders.filter(o => o.at >= now() - 14 * DAY && o.at < now() - 7 * DAY), orderTotal), f = forecastRows()[0], low = invRows().filter(r => r.risk === 'crit' || r.risk === 'out').length, ps = S.suppliers.filter(supActive).map(s => perfOf(s.id)).sort((a, b) => b.score - a.score), cs = mod().cases.filter(c => ['open', 'review', 'escalated'].includes(c.status)).length;
-  return `Weekly report · ${dfmt(now() - 7 * DAY, 'en', { day: 'numeric', month: 'short' })} to ${dfmt(now(), 'en', { day: 'numeric', month: 'short' })}\n• Revenue ${XPF(r7)} from ${o7.length} orders${r0 ? ` (${r7 >= r0 ? '+' : ''}${Math.round((r7 / r0 - 1) * 100)}% vs last week)` : ''}.\n• Strongest category: ${f.c.en}, forecast ${f.f} units next 30 days.\n• Best seller by score: ${ps[0].s.name} (${ps[0].score}); needs attention: ${ps[ps.length - 1].s.name} (${ps[ps.length - 1].score}).\n• ${low} products at stock-out risk; ${cs} returns or disputes to handle.\n• ${S.promos.filter(p => promoState(p) === 'Live').length} promotions live, ${S.promos.filter(p => promoState(p) === 'Scheduled').length} scheduled.`;
+  return `Weekly report · ${dfmt(now() - 7 * DAY, 'en', { day: 'numeric', month: 'short' })} to ${dfmt(now(), 'en', { day: 'numeric', month: 'short' })}\n• Revenue ${XPF(r7)} from ${o7.length} orders${r0 ? ` (${r7 >= r0 ? '+' : ''}${Math.round((r7 / r0 - 1) * 100)}% vs last week)` : ''}.\n• Strongest category: ${f.c.en}, forecast ${f.f} units next 30 days.\n• Best supplier by score: ${ps[0].s.name} (${ps[0].score}); needs attention: ${ps[ps.length - 1].s.name} (${ps[ps.length - 1].score}).\n• ${low} products at stock-out risk; ${cs} returns or disputes to handle.\n• ${S.promos.filter(p => promoState(p) === 'Live').length} promotions live, ${S.promos.filter(p => promoState(p) === 'Scheduled').length} scheduled.`;
 }
 function aiMsg(m, persona) {
   if (m.r === 'u') return `<div class="aim u"><div>${esc(m.t)}</div></div>`;
@@ -11348,8 +11589,8 @@ function aiMsg(m, persona) {
   return `<div class="aim a"><div class="aib"><b>${ic('sparkle', 's')} Ariyai</b>${String(m.t).split('\n').map(x => `<p>${esc(x)}</p>`).join('')}${m.head ? `<div class="tscroll"><table class="tbl"><thead><tr>${m.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${m.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}${m.note ? `<small class="muted">${esc(m.note)}</small>` : ''}${m.links ? `<div class="row">${m.links.map(([a, h]) => `<a class="btn ghost sm" href="${h}">${esc(a)}</a>`).join('')}</div>` : ''}</div>${items.length && persona === 'customer' ? `<div class="hscroll aicards">${items.map(PCard).join('')}</div>` : items.length ? `<div class="row small">${items.map(p => `<span class="pill">${esc(p.en.title.slice(0, 40))}</span>`).join('')}</div>` : ''}</div>`;
 }
 function aiChat(persona, hint = '') {
-  const M = mod(), msgs = M.chat[persona], l = L() === 'fr' && persona === 'customer' ? 0 : 1, ph = { customer: ['Ex. : un sari en soie pour un mariage', 'e.g. a silk saree for a wedding'], supplier: ['Ask about prices, demand, stock...', 'Ask about prices, demand, stock...'], admin: ['Ask about sales, sellers, forecast...', 'Ask about sales, sellers, forecast...'] }[persona];
-  const hello = { customer: ['Bonjour ! Je peux chercher, comparer, conseiller selon votre budget, suivre une commande ou traduire une fiche. Que cherchez-vous ?', 'Hello! I can search, compare, recommend within your budget, track an order or translate a listing. What are you looking for?'], supplier: ['Hello, I am your seller copilot. I read your orders, stock and reviews to give advice.', 'Hello, I am your seller copilot. I read your orders, stock and reviews to give advice.'], admin: ['Hello, I am your business copilot. Ask me about sales, sellers, demand, pricing, sourcing, shipping or anomalies.', 'Hello, I am your business copilot. Ask me about sales, sellers, demand, pricing, sourcing, shipping or anomalies.'] }[persona];
+  const M = mod(), msgs = M.chat[persona], l = L() === 'fr' && persona === 'customer' ? 0 : 1, ph = { customer: ['Ex. : un sari en soie pour un mariage', 'e.g. a silk saree for a wedding'], supplier: ['Ask about prices, demand, stock...', 'Ask about prices, demand, stock...'], admin: ['Ask about sales, suppliers, forecast...', 'Ask about sales, suppliers, forecast...'] }[persona];
+  const hello = { customer: ['Bonjour ! Je peux chercher, comparer, conseiller selon votre budget, suivre une commande ou traduire une fiche. Que cherchez-vous ?', 'Hello! I can search, compare, recommend within your budget, track an order or translate a listing. What are you looking for?'], supplier: ['Hello, I am your supplier copilot. I read your orders, stock and reviews to give advice.', 'Hello, I am your supplier copilot. I read your orders, stock and reviews to give advice.'], admin: ['Hello, I am your business copilot. Ask me about sales, suppliers, demand, pricing, sourcing, shipping or anomalies.', 'Hello, I am your business copilot. Ask me about sales, suppliers, demand, pricing, sourcing, shipping or anomalies.'] }[persona];
   return `<div class="aichat" data-p="${persona}"><div class="aimsgs" id="aimsgs-${persona}">${aiMsg({ r: 'a', t: hello[l] }, persona)}${msgs.map(m => aiMsg(m, persona)).join('')}</div>
     <div class="ai-chips">${AI_CHIPS[persona].map(([f, e, qf, qe]) => `<button type="button" class="aichip" data-act="aiChip" data-p="${persona}" data-q="${esc((L() === 'fr' && persona === 'customer' ? qf : qe || qf))}">${esc(persona === 'customer' && L() === 'fr' ? f : e)}</button>`).join('')}</div>
     <form class="ai-box" data-form="aiChat"><input type="hidden" name="p" value="${persona}"><input class="input" name="q" autocomplete="off" placeholder="${esc(ph[l])}" aria-label="Message"><button class="btn" type="submit">${L() === 'fr' && persona === 'customer' ? 'Envoyer' : 'Send'}</button></form></div>`;
@@ -11370,7 +11611,7 @@ function Assistant() {
 function AdmBI() {
   const M = mod(), f = forecastRows(), pr = priceRecs().slice(0, 5), so = sourceRecs().slice(0, 3), an = anomalies().slice(0, 5), sh = shipStats(), rep = M.ui.rep;
   const max = Math.max(1, ...f.map(r => Math.max(r.u, r.f)));
-  return PH('AI business intelligence', 'A copilot that reads your orders, stock, reviews and sellers. Ask in plain English, or use the ready-made views below.')
+  return PH('AI business intelligence', 'A copilot that reads your orders, stock, reviews and suppliers. Ask in plain English, or use the ready-made views below.')
     + `<div class="kpis">${kpi('Revenue 30 d', XPF(sum(S.orders.filter(o => o.at >= now() - 30 * DAY), orderTotal)))}${kpi('Forecast 30 d', sum(f, r => r.f) + ' units', 'All categories')}${kpi('Anomalies', anomalies().length, 'To review')}${kpi('Price actions', priceRecs().length, 'Suggested')}</div>`
     + card('Ask the copilot', aiChat('admin'))
     + `<div class="cols">${card('Demand forecast, next 30 days', `<div class="stack">${f.map(r => `<div><div class="spread small"><span>${esc(r.c.en)}</span><b>${r.f} units <span class="muted">(${r.g >= 0 ? '+' : ''}${Math.round(r.g * 100)}%)</span></b></div><div class="bar"><i style="width:${r.u / max * 100}%;opacity:.45"></i></div><div class="bar"><i style="width:${r.f / max * 100}%"></i></div></div>`).join('')}</div><p class="muted small">Light bar: last 30 days. Dark bar: forecast.</p>`)}
@@ -11453,7 +11694,7 @@ FORMS.bankSave = f => { const b = mod().set[S.supView].bank; b.holder = f.holder
 A.docUp = d => { const st = mod().set[S.supView]; st.docs[+d.i][1] = 'Pending review'; log('api', `${sup(S.supView).name} uploaded "${st.docs[+d.i][0]}"`); render(); toast('Document uploaded for review'); };
 CH.roleSet = el => { mod().set[S.supView].roles[el.dataset.e] = el.value; log('audit', `${el.dataset.e} role set to ${el.value}`); toast('Role updated'); };
 FORMS.userAdd = f => { const s = sup(S.supView); if (!f.name?.trim() || !/@/.test(f.email || '')) return toast('Enter a name and a valid email'); s.users.push({ name: f.name.trim(), email: f.email.trim(), tfa: false }); log('email', `Invitation sent to ${f.email} for ${s.name}`); render(); toast('Invitation sent'); };
-function SupAI() { return PH('AI copilot', 'Advice from your own orders, stock and reviews. Ask in English.') + card('Seller copilot', aiChat('supplier')); }
+function SupAI() { return PH('AI copilot', 'Advice from your own orders, stock and reviews. Ask in English.') + card('Supplier copilot', aiChat('supplier')); }
 
     /* ---------- boot ---------- */
     S = load() || seed();
